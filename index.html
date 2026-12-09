@@ -5,7 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>臺南市私立佑安老人長期照顧中心（養護型）｜有陽光、有綠地、像家一樣的專業照護</title>
   <meta name="description" content="臺南市私立佑安老人長期照顧中心（養護型），位於臺南市新營區，臺南少見平面式三合院全區無障礙環境，擁有超過 1,200 平方公尺戶外庭院綠地，115 年評鑑合格，提供 24 小時專業護理與養護照護。">
+  <link rel="canonical" href="https://youan530.github.io/youan-care/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="臺南市私立佑安老人長期照顧中心（養護型）">
+  <meta property="og:title" content="臺南市私立佑安老人長期照顧中心（養護型）｜有陽光、有綠地、像家一樣的專業照護">
+  <meta property="og:description" content="臺南市新營區平面式三合院全區無障礙環境、超過 1,200 平方公尺戶外綠地庭院，115 年評鑑合格，提供 24 小時專業護理、營養師膳食與兩管照護。">
+  <meta property="og:url" content="https://youan530.github.io/youan-care/">
+  <meta property="og:image" content="https://youan530.github.io/youan-care/images/courtyard-sunny.jpg">
   <link rel="icon" type="image/jpeg" href="images/youan-logo.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "臺南市私立佑安老人長期照顧中心（養護型）",
+    "alternateName": "佑安長照機構",
+    "description": "臺南市新營區平面式三合院養護型長期照顧中心，全區無障礙與超過 1,200 平方公尺戶外庭院綠地，115 年評鑑合格。",
+    "url": "https://youan530.github.io/youan-care/",
+    "image": "https://youan530.github.io/youan-care/images/courtyard-sunny.jpg",
+    "logo": "https://youan530.github.io/youan-care/images/youan-logo.jpg",
+    "telephone": "+886-6-632-5999",
+    "email": "youan530@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "長榮路一段 530 巷 16 號 1 樓",
+      "addressLocality": "新營區",
+      "addressRegion": "臺南市",
+      "postalCode": "73064",
+      "addressCountry": "TW"
+    },
+    "sameAs": [
+      "https://www.facebook.com/YOUANLTC/"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -870,6 +903,52 @@
       color: #FFFFFF;
     }
 
+    .btn-fb-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: #1877F2;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .btn-fb-cta:hover {
+      background: #1464CC;
+      color: #FFFFFF;
+    }
+
+    .fb-embed-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: #F4F6F9;
+      border: 1px solid var(--border-light);
+      display: flex;
+      justify-content: center;
+    }
+
+    .fb-embed-wrap iframe {
+      border: none;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .fb-activity-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 500px) 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
     .mohw-banner {
       display: flex;
       align-items: center;
@@ -1106,6 +1185,109 @@
 
     .photo-badge.real {
       background: var(--primary);
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 12px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* 多圖活動相簿燈箱 */
+    .album-stage {
+      position: relative;
+      background: #1A221E;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 440px;
+    }
+
+    .album-stage img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .album-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.56);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease;
+    }
+
+    .album-nav-btn:hover {
+      background: var(--primary);
+    }
+
+    .album-nav-btn.prev { left: 10px; }
+    .album-nav-btn.next { right: 10px; }
+
+    .album-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    .album-thumbs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .album-thumb-btn {
+      width: 68px;
+      height: 50px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      opacity: 0.65;
+      background: var(--primary-soft);
+      transition: all 0.18s ease;
+    }
+
+    .album-thumb-btn.active,
+    .album-thumb-btn:hover {
+      border-color: var(--primary);
+      opacity: 1;
+    }
+
+    .album-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      margin: 0;
     }
 
     .activity-caption {
@@ -2090,6 +2272,7 @@
       .inquiry-layout,
       .gallery-grid,
       .gallery-grid.three-col,
+      .fb-activity-grid,
       .footer-grid {
         grid-template-columns: 1fr;
       }
@@ -3077,7 +3260,40 @@
               <div class="gallery-grid three-col" id="fullActivityGrid"></div>
 
               <div class="notice-box" style="margin-top: 16px;">
-                📷 <strong>照片與紀錄說明：</strong>點擊任一張活動照片即可放大檢視完整畫面與溫馨紀實；佑安定期舉辦月度慶生會、戶外復能、卡拉 OK、佳節慶祝與社區聯誼，持續記錄長輩的笑容點滴。
+                📷 <strong>照片與紀錄說明：</strong>點擊任一張活動照片即可放大檢視完整畫面與多圖相簿；佑安定期舉辦月度慶生會、戶外復能、卡拉 OK、佳節慶祝與社區聯誼，持續記錄長輩的笑容點滴。
+              </div>
+
+              <!-- Facebook 粉絲專頁即時動態區塊 -->
+              <div class="folded-heading" style="margin-top: 28px;">
+                <h2 class="folded-heading-title">📘 佑安 Facebook 粉絲專頁最新貼文</h2>
+                <a href="https://www.facebook.com/YOUANLTC/" target="_blank" rel="noopener" class="more-link">前往 FB 粉專 ↗</a>
+              </div>
+              <div class="fb-activity-grid">
+                <div class="fb-embed-wrap">
+                  <iframe
+                    title="臺南市私立佑安老人長期照顧中心 Facebook 粉絲專頁動態"
+                    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FYOUANLTC%2F&tabs=timeline&width=500&height=480&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                    width="500"
+                    height="480"
+                    scrolling="no"
+                    frameborder="0"
+                    allowfullscreen="true"
+                    loading="lazy"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                  </iframe>
+                </div>
+                <div class="service-card" style="border-top-color: #1877F2;">
+                  <h4 style="color: #1877F2;">👍 追蹤佑安 Facebook 粉絲專頁</h4>
+                  <p style="margin: 0 0 12px; font-size: 0.93rem;">
+                    歡迎家屬與關心長照的朋友追蹤佑安官方 Facebook 粉絲專頁（<strong>@YOUANLTC</strong>），即時瀏覽長輩慶生會、佳節慶祝、戶外復能與機構日常花絮！
+                  </p>
+                  <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted);">
+                    ※ 若您的瀏覽器啟用隱私阻擋功能導致左側動態牆未顯示，請直接點擊下方按鈕前往官方粉專瀏覽全部貼文。
+                  </p>
+                  <a href="https://www.facebook.com/YOUANLTC/" target="_blank" rel="noopener" class="btn-fb-cta" style="margin-top: 0;">
+                    📘 前往佑安 Facebook 粉絲專頁 ↗
+                  </a>
+                </div>
               </div>
             </div>
           </section>
@@ -3118,6 +3334,30 @@
               <li><span>📄</span><div><strong>立案字號公開透明</strong><br><small style="color:var(--text-muted)">南市社老字第 1140467739 號</small></div></li>
               <li><span>🛡️</span><div><strong>5–30 日契約審閱期</strong><br><small style="color:var(--text-muted)">現場揭示許可證與意外責任險</small></div></li>
             </ul>
+          </div>
+
+          <!-- Facebook 粉絲專頁動態卡 -->
+          <div class="section-card">
+            <div class="folded-heading">
+              <h2 class="folded-heading-title">FB 粉專動態</h2>
+              <a href="https://www.facebook.com/YOUANLTC/" target="_blank" rel="noopener" class="more-link">追蹤 ↗</a>
+            </div>
+            <div class="fb-embed-wrap">
+              <iframe
+                title="佑安長照中心 Facebook 粉絲專頁"
+                src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2FYOUANLTC%2F&tabs=timeline&width=220&height=360&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+                width="220"
+                height="360"
+                scrolling="no"
+                frameborder="0"
+                allowfullscreen="true"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+              </iframe>
+            </div>
+            <a href="https://www.facebook.com/YOUANLTC/" target="_blank" rel="noopener" class="btn-fb-cta">
+              📘 前往佑安 FB 粉專 ↗
+            </a>
           </div>
 
           <!-- 好站連結卡片（仿 cyja.org.tw 右下角特色） -->
@@ -3166,6 +3406,7 @@
             <button type="button" data-nav="fees">收費標準</button>
             <button type="button" data-nav="admission">生活公約與申訴</button>
             <button type="button" data-nav="inquiry">預約參觀</button>
+            <a href="https://www.facebook.com/YOUANLTC/" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; padding:4px 12px; border-radius:16px; font-size:0.82rem; display:inline-block;">📘 FB 粉專</a>
             <a href="https://app.pagescms.org" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; padding:4px 12px; border-radius:16px; font-size:0.82rem; display:inline-block;">🔐 後台管理</a>
           </div>
           <div>每日探訪時間：09:00–11:30 ／ 14:00–16:30（善用官方 LINE 或電話預約）</div>
@@ -3598,13 +3839,71 @@
       return Math.max(1, Math.ceil(ACTIVITIES_DATA.length / perPage));
     }
 
+    function getActivityImages(act) {
+      return [act.image, act.image2, act.image3, act.image4]
+        .map(normalizeImgPath)
+        .filter(Boolean);
+    }
+
     function buildThumbHTML(act) {
-      if (act.image) {
-        const imgSrc = normalizeImgPath(act.image);
+      const imgs = getActivityImages(act);
+      if (imgs.length > 0) {
         const posStyle = act.imgPos ? ` style="object-position: ${act.imgPos};"` : '';
-        return `<span class="photo-badge real">${act.category}</span><img src="${imgSrc}"${posStyle} alt="${act.title}">`;
+        const countBadge = imgs.length > 1
+          ? `<span class="photo-count-badge">📷 ${imgs.length} 張照片</span>`
+          : '';
+        return `<span class="photo-badge real">${act.category}</span>${countBadge}<img src="${imgs[0]}"${posStyle} alt="${act.title}">`;
       }
       return `<div class="placeholder-art"><div class="emoji-ico">${act.emoji || '📷'}</div><strong style="font-size:0.86rem;">${act.category}</strong><span>實拍替換區</span></div>`;
+    }
+
+    function openActivityLightbox(act) {
+      const imgs = getActivityImages(act);
+      const fbBtnHtml = act.fbUrl
+        ? `<div style="margin-top:14px;"><a href="${act.fbUrl}" target="_blank" rel="noopener" class="btn-fb-cta" style="max-width:280px; margin:0 auto;">📘 前往 Facebook 查看本篇貼文 ↗</a></div>`
+        : '';
+
+      if (imgs.length <= 1) {
+        const imgHtml = imgs[0] ? `<img src="${imgs[0]}" alt="${act.title}">` : '';
+        openModal(act.title, `${imgHtml}<p style="margin:0;">${act.desc}</p>${fbBtnHtml}`);
+        return;
+      }
+
+      let currentIdx = 0;
+      const thumbsHtml = imgs.map((src, i) => `
+        <button type="button" class="album-thumb-btn ${i === 0 ? 'active' : ''}" data-album-idx="${i}" aria-label="查看第 ${i + 1} 張照片">
+          <img src="${src}" alt="${act.title} 照片 ${i + 1}">
+        </button>
+      `).join('');
+
+      openModal(
+        act.title,
+        `<div class="album-stage">
+           <img id="albumMainImg" src="${imgs[0]}" alt="${act.title}">
+           <button type="button" class="album-nav-btn prev" id="albumPrevBtn" aria-label="上一張照片">‹</button>
+           <button type="button" class="album-nav-btn next" id="albumNextBtn" aria-label="下一張照片">›</button>
+           <span class="album-counter" id="albumCounter">1 / ${imgs.length}</span>
+         </div>
+         <div class="album-thumbs" id="albumThumbs">${thumbsHtml}</div>
+         <p style="margin:0;">${act.desc}</p>${fbBtnHtml}`
+      );
+
+      const mainImg = document.getElementById('albumMainImg');
+      const counter = document.getElementById('albumCounter');
+      const thumbBtns = Array.from(document.querySelectorAll('#albumThumbs .album-thumb-btn'));
+
+      function showPhoto(idx) {
+        currentIdx = (idx + imgs.length) % imgs.length;
+        mainImg.src = imgs[currentIdx];
+        counter.textContent = `${currentIdx + 1} / ${imgs.length}`;
+        thumbBtns.forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+      }
+
+      document.getElementById('albumPrevBtn')?.addEventListener('click', () => showPhoto(currentIdx - 1));
+      document.getElementById('albumNextBtn')?.addEventListener('click', () => showPhoto(currentIdx + 1));
+      thumbBtns.forEach(btn => {
+        btn.addEventListener('click', () => showPhoto(Number(btn.dataset.albumIdx)));
+      });
     }
 
     function renderHomeCarousel() {
@@ -3627,7 +3926,7 @@
             <strong>${act.title}</strong>
           </div>
         `;
-        card.addEventListener('click', () => openLightbox(act.title, act.desc, act.image ? normalizeImgPath(act.image) : null));
+        card.addEventListener('click', () => openActivityLightbox(act));
         wrap.appendChild(card);
       });
 
@@ -3671,7 +3970,7 @@
             <p>${act.desc}</p>
           </div>
         `;
-        card.addEventListener('click', () => openLightbox(act.title, act.desc, act.image ? normalizeImgPath(act.image) : null));
+        card.addEventListener('click', () => openActivityLightbox(act));
         grid.appendChild(card);
       });
     }

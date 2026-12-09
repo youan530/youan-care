@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://youan530.github.io/youan-care/sitemap.xml
