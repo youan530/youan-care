@@ -1,0 +1,3924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>臺南市私立佑安老人長期照顧中心（養護型）｜有陽光、有綠地、像家一樣的專業照護</title>
+  <meta name="description" content="臺南市私立佑安老人長期照顧中心（養護型），位於臺南市新營區，臺南少見平面式三合院全區無障礙環境，擁有超過 1,200 平方公尺戶外庭院綠地，115 年評鑑合格，提供 24 小時專業護理與養護照護。">
+  <link rel="icon" type="image/jpeg" href="images/youan-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       佑安長照中心 響應式網頁初稿樣式表
+       參考架構：嘉義仁愛之家 (cyja.org.tw) 門戶式三欄首頁＋兩欄內頁結構
+       支援：庭院暖綠（預設）／溫馨粉櫻（仿參考站）即時配色切換＋大字模式
+       ===================================================================== */
+    :root {
+      /* 預設配色：庭院暖綠（呼應佑安三合院綠地與陽光實景） */
+      --page-bg: #EFEBE1;
+      --page-bg-pattern: radial-gradient(circle at 20% 0%, rgba(125, 166, 138, 0.16), transparent 45%),
+                         radial-gradient(circle at 85% 15%, rgba(217, 146, 102, 0.14), transparent 40%);
+      --header-bg: linear-gradient(135deg, #3D7D60 0%, #2F684E 100%);
+      --header-solid: #357055;
+      --primary: #2B654B;
+      --primary-hover: #1F4E39;
+      --primary-soft: #EBF4EE;
+      --primary-soft-hover: #DCECE2;
+      --primary-border: #C4DEC9;
+      --accent: #B84A32;         /* 溫暖磚紅：電話、箭頭、強調重點 */
+      --accent-soft: #FDF2EE;
+      --utility-grad: linear-gradient(180deg, #FFFFFF 0%, #E7F3EC 100%);
+      --utility-text: #255841;
+      --ticker-bg: #FCF8E3;
+      --ticker-border: #EDD9A3;
+      --ticker-text: #7A5C26;
+      --footer-bg: #295C45;
+      --drawer-bg: #234E3A;
+      --text-main: #2E3430;
+      --text-muted: #5C6660;
+      --border-light: #E2E6E2;
+      --border-dotted: #B8C2BA;
+      --card-bg: #FFFFFF;
+      --shadow-sheet: 0 8px 30px rgba(34, 52, 42, 0.10);
+      --shadow-card: 0 2px 10px rgba(34, 52, 42, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --base-font: 16px;
+    }
+
+    /* 配色方案二：溫馨粉櫻（忠實呈現 cyja.org.tw 粉嫩溫馨色調） */
+    body.theme-sakura {
+      --page-bg: #FFCFCB;
+      --page-bg-pattern: radial-gradient(circle at 18% 0%, rgba(254, 136, 162, 0.25), transparent 45%),
+                         radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.4), transparent 40%);
+      --header-bg: linear-gradient(135deg, #FE88A2 0%, #EE6D8E 100%);
+      --header-solid: #FE88A2;
+      --primary: #D43B6F;
+      --primary-hover: #B32B59;
+      --primary-soft: #FFE7E5;
+      --primary-soft-hover: #FFD6D3;
+      --primary-border: #F5B8C6;
+      --accent: #A82024;
+      --accent-soft: #FFF0F0;
+      --utility-grad: linear-gradient(180deg, #FFFFFF 0%, #FFD6D3 100%);
+      --utility-text: #C92E63;
+      --ticker-bg: #FCF8E3;
+      --ticker-border: #FAEBCC;
+      --ticker-text: #8A6D3B;
+      --footer-bg: #D43B6F;
+      --drawer-bg: #993366;
+      --text-main: #333333;
+      --text-muted: #666666;
+      --border-light: #F0DCE0;
+      --border-dotted: #C4A4AE;
+    }
+
+    /* 大字友善模式（銀髮族與長輩家屬友善閱讀） */
+    html.font-large {
+      font-size: 18.5px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: var(--base-font);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+      color: var(--text-main);
+      background-color: var(--page-bg);
+      background-image: var(--page-bg-pattern);
+      background-attachment: fixed;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--primary-hover);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       外框主白頁結構（仿 cyja.org.tw 置中白紙頁面）
+       ===================================================================== */
+    .site-shell {
+      width: 95%;
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sheet);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================================
+       頂部 Header 與導覽列
+       ===================================================================== */
+    .site-header {
+      background: var(--header-bg);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      padding: 8px 24px 12px;
+    }
+
+    /* 頂部工具列（仿 cyja.org.tw 右上漸層膠囊按鈕） */
+    .utility-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .utility-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 13px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: var(--utility-grad);
+      color: var(--utility-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .utility-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+      color: var(--utility-text);
+    }
+
+    .utility-pill.active-mode {
+      background: #FFF3D1;
+      color: #7A4B00;
+      border-color: #F4C86A;
+    }
+
+    /* 主導覽列 */
+    .navbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .brand-link:hover {
+      color: #FFFFFF;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.92;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* 桌面導覽選單（含下拉選單） */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 13px;
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 180px;
+      background: #FFFFFF;
+      border-top: 3px solid var(--primary);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      padding: 6px 0;
+      list-style: none;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.2s ease;
+      z-index: 950;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-dropdown a {
+      display: block;
+      padding: 9px 16px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .nav-dropdown li:last-child a {
+      border-bottom: none;
+    }
+
+    .nav-dropdown a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding-left: 20px;
+    }
+
+    /* 手機漢堡鈕與快捷撥號 */
+    .mobile-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    /* =====================================================================
+       手機側滑選單（Offcanvas Drawer）
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 295px;
+      max-width: 85vw;
+      background: var(--drawer-bg);
+      color: #FFFFFF;
+      z-index: 1200;
+      transform: translateX(-100%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .drawer-head strong {
+      font-size: 1.05rem;
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .drawer-nav {
+      list-style: none;
+      padding: 10px 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      color: #FFFFFF;
+      font-size: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .drawer-nav a:hover,
+    .drawer-nav a.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .drawer-tools {
+      padding: 16px 18px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       首頁主視覺橫幅（Hero Banner - 佑安實景雙圖輪播）
+       ===================================================================== */
+    .hero-wrap {
+      padding: 16px 20px 4px;
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #FFFFFF 100%);
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 380px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.13);
+      display: flex;
+      align-items: center;
+      background: #2C4035;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 42, 32, 0.78) 0%,
+        rgba(20, 42, 32, 0.54) 52%,
+        rgba(20, 42, 32, 0.22) 100%
+      );
+      z-index: 1;
+    }
+
+    body.theme-sakura .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(105, 22, 52, 0.74) 0%,
+        rgba(130, 35, 68, 0.48) 55%,
+        rgba(130, 35, 68, 0.18) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 36px 42px;
+      max-width: 720px;
+      color: #FFFFFF;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .hero-badge.gold {
+      background: #FFF3D1;
+      color: #7D4900;
+      border-color: #F4C86A;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.32;
+      margin: 0 0 12px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.68;
+      margin: 0 0 22px;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      color: var(--primary);
+      padding: 11px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary-cta:hover {
+      background: #FFF8EA;
+      color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-outline-cta:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .hero-caption-pill {
+      font-size: 0.78rem;
+      color: #FFFFFF;
+      margin-right: 4px;
+    }
+
+    .hero-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFFFF;
+      background: transparent;
+      padding: 0;
+    }
+
+    .hero-dot.active {
+      background: #FFFFFF;
+      transform: scale(1.15);
+    }
+
+    /* =====================================================================
+       核心門戶網格（首頁三欄：左3 + 中6 + 右3｜內頁兩欄：左3 + 主9）
+       ===================================================================== */
+    .page-body {
+      padding: 20px 22px 36px;
+      flex: 1;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr) 260px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .portal-grid.subpage-mode {
+      grid-template-columns: 245px minmax(0, 1fr);
+    }
+
+    .portal-grid.subpage-mode .right-sidebar {
+      display: none;
+    }
+
+    /* =====================================================================
+       仿 cyja.org.tw 招牌摺角標題與點狀底線
+       ===================================================================== */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .section-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .folded-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      margin: 0 0 14px;
+      border-bottom: 1.5px dotted var(--border-dotted);
+      position: relative;
+    }
+
+    .folded-heading-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* 招牌左上摺角三角形圖標 */
+    .folded-heading-title::before {
+      content: "";
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(135deg, var(--primary) 50%, var(--primary-soft) 50%);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .more-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      white-space: nowrap;
+    }
+
+    .more-link:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       左側常駐選單（服務項目）
+       ===================================================================== */
+    .sidebar-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sidebar-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .sidebar-btn .arrow {
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-right: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-btn-left {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sidebar-btn:hover {
+      background: var(--primary-soft-hover);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .sidebar-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar-btn.active .arrow {
+      color: #FFFFFF;
+    }
+
+    .sidebar-tag {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sidebar-btn.active .sidebar-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* 左側探訪與官方 LINE 卡片 */
+    .line-card {
+      background: var(--primary-soft);
+      border: 1px dashed var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .line-qr-box {
+      width: 146px;
+      height: 146px;
+      margin: 10px auto;
+      background: #FFFFFF;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .line-qr-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .line-qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .line-booking-card {
+      background: linear-gradient(135deg, #F0FAF3 0%, #FFFFFF 100%);
+      border: 1.5px solid #B6DFC2;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .line-booking-qr {
+      width: 122px;
+      height: 122px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 6px;
+      border: 1px solid #C8E6D0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .line-booking-qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .btn-line-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: #06C755;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .btn-line-cta:hover {
+      background: #05A847;
+      color: #FFFFFF;
+    }
+
+    .mohw-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .visit-hours-mini {
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      text-align: left;
+      font-size: 0.84rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .visit-hours-mini strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* =====================================================================
+       首頁中間欄元件：跑馬燈、佈告欄、最新消息、活動輪播
+       ===================================================================== */
+    .center-column {
+      min-width: 0;
+    }
+
+    .marquee-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--ticker-bg);
+      border: 1px solid var(--ticker-border);
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .marquee-label {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .marquee-track-wrap {
+      overflow: hidden;
+      flex: 1 1 0%;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker-scroll 26s linear infinite;
+      color: var(--ticker-text);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .marquee-box:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* 佈告欄 / 消息列表 */
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .bullet-list li {
+      padding: 9px 4px;
+      border-bottom: 1px dashed var(--border-light);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    .bullet-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .bullet-tri {
+      color: var(--accent);
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .news-date {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .news-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .news-cat.urgent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .news-item-link {
+      color: var(--text-main);
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .news-item-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* 首頁重點數據卡片 */
+    .highlight-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-mini {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-mini-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-mini-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* 活動花絮輪播（仿 cyja.org.tw 3欄輪播） */
+    .carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .activity-mini-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .activity-mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+
+    .activity-thumb {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+      background: var(--primary-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .activity-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.62);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .photo-badge.real {
+      background: var(--primary);
+    }
+
+    .activity-caption {
+      padding: 9px 10px;
+    }
+
+    .activity-caption small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .activity-caption strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .carousel-btn {
+      padding: 4px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .carousel-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .c-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #CBD4CE;
+      border: none;
+      padding: 0;
+    }
+
+    .c-dot.active {
+      background: var(--primary);
+      width: 20px;
+      border-radius: 10px;
+    }
+
+    /* =====================================================================
+       右側欄（聯絡資訊、立案保障、好站連結）
+       ===================================================================== */
+    .hotline-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin: 4px 0 8px;
+      text-decoration: none;
+    }
+
+    .hotline-display:hover {
+      color: var(--primary);
+    }
+
+    .contact-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .btn-block-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-block-primary:hover {
+      background: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .trust-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .trust-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--primary-soft);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .useful-links-card {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .partner-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .partner-link:last-child {
+      margin-bottom: 0;
+    }
+
+    .partner-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateX(2px);
+    }
+
+    .partner-link small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       內頁檢視共用樣式（麵包屑、內容排版、表格、頁籤、清單）
+       ===================================================================== */
+    .view-panel {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      background: var(--primary-soft);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .lead-quote {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, #FFFFFF 100%);
+      border-left: 4px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 20px;
+    }
+
+    .lead-quote h3 {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.25rem;
+    }
+
+    .lead-quote p {
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .feature-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+
+    .feature-box {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #FCFDFC;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-box h4 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--primary);
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    /* 資料表格（立案公開資訊 & 收費標準） */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      background: #FFFFFF;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .info-table thead th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary-border);
+    }
+
+    .info-table tbody th {
+      background: #FAFBF9;
+      color: var(--primary);
+      font-weight: 700;
+      width: 24%;
+      min-width: 130px;
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fee-total-row td {
+      background: var(--primary-soft);
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 1.06rem;
+    }
+
+    /* 篩選與頁籤按鈕 */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill-tab {
+      padding: 7px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--primary-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pill-tab:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* 服務對象與照護卡片 */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 14px 0 20px;
+    }
+
+    .service-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: #FFFFFF;
+      border-top: 4px solid var(--primary);
+    }
+
+    .service-card h4 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-card ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .service-card li {
+      margin-bottom: 6px;
+    }
+
+    .target-tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0 22px;
+    }
+
+    .target-tag {
+      background: var(--primary-soft);
+      border-left: 3px solid var(--primary);
+      padding: 11px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* 收費主視覺總覽卡 */
+    .fee-hero-box {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .fee-price {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .notice-box {
+      background: var(--ticker-bg);
+      border: 1px solid var(--ticker-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--ticker-text);
+      font-size: 0.92rem;
+      margin: 16px 0;
+    }
+
+    .notice-box strong {
+      color: var(--accent);
+    }
+
+    /* 環境介紹與活動花絮藝廊 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 16px 0 22px;
+    }
+
+    .gallery-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .gallery-media {
+      aspect-ratio: 16 / 10;
+      position: relative;
+      overflow: hidden;
+      background: var(--primary-soft);
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-media img {
+      transform: scale(1.04);
+    }
+
+    .placeholder-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary-soft) 0%, #FAF7F0 100%);
+      color: var(--primary);
+    }
+
+    .placeholder-art .emoji-ico {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-art span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 10px;
+      border-radius: 12px;
+      border: 1px dashed var(--primary-border);
+      margin-top: 4px;
+    }
+
+    .gallery-body {
+      padding: 14px 16px;
+    }
+
+    .gallery-body h4 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .gallery-body p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 入住流程步驟條與互動檢核表 */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+
+    .step-card {
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      position: relative;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .step-card h5 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .checklist-group {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: #FFFFFF;
+    }
+
+    .checklist-group h4 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.02rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 6px;
+      border-bottom: 1px dashed var(--border-light);
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* 公約與申訴手風琴 */
+    .rule-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .rule-item summary {
+      padding: 12px 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rule-item summary::after {
+      content: "＋";
+      font-size: 1.1rem;
+    }
+
+    .rule-item[open] summary::after {
+      content: "－";
+    }
+
+    .rule-body {
+      padding: 14px 16px;
+      background: #FFFFFF;
+      font-size: 0.93rem;
+    }
+
+    /* 入住諮詢表單與地圖 */
+    .inquiry-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-field label .req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .form-field input:not([type="checkbox"]),
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C8D0CA;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .form-field input:not([type="checkbox"]):focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--primary-border);
+      border-color: var(--primary);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 6px 0;
+    }
+
+    .checkbox-row label {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 6px 11px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 290px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: #EEF3EF;
+    }
+
+    /* =====================================================================
+       頁尾（仿 cyja.org.tw 飽和主題色頁尾）
+       ===================================================================== */
+    .site-footer {
+      background: var(--footer-bg);
+      color: #FFFFFF;
+      padding: 26px 28px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-address {
+      font-style: normal;
+      font-size: 0.9rem;
+      line-height: 1.85;
+    }
+
+    .footer-address strong {
+      font-size: 1.08rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .footer-address a {
+      color: #FFF4D4;
+      text-decoration: underline;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .footer-quick-links {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .footer-quick-links button {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+    }
+
+    .footer-quick-links button:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* =====================================================================
+       燈箱與彈窗 Modal、回到頂端按鈕、手機底部操作列
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #FFFFFF;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .modal-content {
+      padding: 20px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    /* 回到頂端懸浮按鈕（仿 cyja.org.tw 右下圓形鈕） */
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      z-index: 800;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-3px);
+      background: var(--primary);
+    }
+
+    /* 手機底部固定快速撥號／諮詢列 */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+      padding: 8px 12px;
+      z-index: 850;
+      gap: 10px;
+    }
+
+    .mobile-sticky-bar a,
+    .mobile-sticky-bar button {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+    }
+
+    .msb-call {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .msb-consult {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* =====================================================================
+       響應式斷點（平板 & 手機）
+       ===================================================================== */
+    @media (max-width: 1120px) {
+      .portal-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+      .right-sidebar {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .right-sidebar .section-card {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .site-shell {
+        width: 100%;
+        margin-bottom: 0;
+        border-radius: 0;
+      }
+      .utility-bar,
+      .main-nav,
+      .left-sidebar {
+        display: none;
+      }
+      .mobile-controls {
+        display: flex;
+      }
+      .header-inner {
+        padding: 10px 14px;
+      }
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+      .brand-sub {
+        font-size: 0.7rem;
+      }
+      .portal-grid,
+      .portal-grid.subpage-mode {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .right-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .site-footer {
+        padding-bottom: 86px;
+      }
+      .feature-3col,
+      .grid-2col,
+      .inquiry-layout,
+      .gallery-grid,
+      .gallery-grid.three-col,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .highlight-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .carousel-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-right {
+        text-align: left;
+      }
+      .footer-quick-links {
+        justify-content: flex-start;
+      }
+      .hero-wrap {
+        padding: 12px 12px 0;
+      }
+      .hero-banner {
+        min-height: 310px;
+      }
+      .hero-content {
+        padding: 24px 20px 50px;
+      }
+      .page-body {
+        padding: 14px 12px 84px;
+      }
+      .mobile-sticky-bar {
+        display: flex;
+      }
+      .scroll-top-btn {
+        bottom: 70px;
+        right: 14px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-bar {
+        grid-template-columns: 1fr;
+      }
+      .fee-price {
+        font-size: 1.65rem;
+      }
+      .line-booking-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <!-- =================================================================
+         頁首 Header（仿 cyja.org.tw 工具列＋主導覽列）
+         ================================================================= -->
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- 桌面右上工具膠囊列（含配色預覽切換＋字體放大） -->
+        <div class="utility-bar">
+          <button type="button" class="utility-pill" id="themeToggleBtn" title="切換網頁整體配色風格預覽">
+            🎨 切換配色：<span id="themeNameText">庭院暖綠</span>
+          </button>
+          <button type="button" class="utility-pill" id="fontToggleBtn" title="切換長輩友善大字模式">
+            🔍 字體：<span id="fontSizeText">標準</span>
+          </button>
+          <button type="button" class="utility-pill" data-nav="inquiry">📞 入住諮詢</button>
+          <button type="button" class="utility-pill" data-nav="home">🏠 首頁</button>
+        </div>
+
+        <!-- 主標誌與主導覽列 -->
+        <div class="navbar-row">
+          <a href="#home" class="brand-link" data-nav="home">
+            <div class="brand-logo">
+              <img src="images/youan-logo.jpg" alt="臺南市私立佑安老人長期照顧中心 官方標誌">
+            </div>
+            <div class="brand-text">
+              <h1>臺南市私立佑安老人長期照顧中心（養護型）</h1>
+              <span class="brand-sub">You-An Long-Term Care Center · 115 年評鑑合格 · 平面式三合院無障礙</span>
+            </div>
+          </a>
+
+          <!-- 桌面導覽列（含下拉選單） -->
+          <nav aria-label="主導覽選單">
+            <ul class="main-nav">
+              <li class="nav-item">
+                <button type="button" class="nav-link active" data-nav="home">首頁</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-nav="about">關於佑安 ▾</button>
+                <ul class="nav-dropdown">
+                  <li><a href="#about" data-nav="about">機構簡介與理念</a></li>
+                  <li><a href="#about" data-nav="about" data-scroll="license-section">立案與公開資訊</a></li>
+                  <li><a href="#environment" data-nav="environment">環境介紹與實景</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-nav="services">照護與費用 ▾</button>
+                <ul class="nav-dropdown">
+                  <li><a href="#services" data-nav="services">服務對象與照護團隊</a></li>
+                  <li><a href="#fees" data-nav="fees">115 年收費標準</a></li>
+                  <li><a href="#admission" data-nav="admission">入住須知與公約</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-nav="news">最新消息</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-nav="activities">活動花絮</button>
+              </li>
+              <li class="nav-item">
+                <button type="button" class="nav-link" data-nav="inquiry">入住諮詢</button>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- 手機按鈕 -->
+          <div class="mobile-controls">
+            <a href="tel:066325999" class="icon-btn" aria-label="撥打機構電話">📞</a>
+            <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="開啟導覽選單">☰</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         首頁主視覺橫幅（切換到內頁時自動收合，比照 cyja.org.tw 體驗）
+         ================================================================= -->
+    <section class="hero-wrap" id="homeHero">
+      <div class="hero-banner">
+        <!-- 實景圖 1：陽光綠地三合院中庭 -->
+        <div class="hero-slide active" data-caption="實景：陽光中庭綠地與全區無障礙走廊">
+          <img src="images/courtyard-sunny.jpg" alt="臺南市私立佑安老人長期照顧中心 陽光三合院中庭與大片綠地實景">
+        </div>
+        <!-- 實景圖 2：夕陽溫馨三合院外觀 -->
+        <div class="hero-slide" data-caption="實景：佑安長照機構大門與黃昏三合院外觀">
+          <img src="images/exterior-sunset.jpg" alt="臺南市私立佑安老人長期照顧中心 黃昏大門與平面式三合院外觀實景">
+        </div>
+        <!-- 實景圖 3：24 小時專業護理站 -->
+        <div class="hero-slide" data-caption="實景：明亮溫馨的 24 小時專業護理站">
+          <img src="images/nursing-station.jpg" style="object-position: center 30%;" alt="臺南市私立佑安老人長期照顧中心 24 小時專業護理站與護理團隊">
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="hero-badge gold">★ 115 年評鑑合格</span>
+            <span class="hero-badge">臺南市新營區・平面三合院</span>
+            <span class="hero-badge">核定 49 床（含兩管 24 床）</span>
+          </div>
+          <h2 class="hero-title">有陽光、有綠地，<br>像家一樣的專業照護。</h2>
+          <p class="hero-desc">
+            打破高樓機構的冰冷印象，全區平面無電梯、超過 1,200 平方公尺戶外綠地庭院，
+            結合 24 小時專業護理與營養膳食團隊，讓長輩在自然與尊嚴中安心頤養天年。
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary-cta" data-nav="inquiry">📅 LINE／線上預約參觀</button>
+            <button type="button" class="btn-outline-cta" data-nav="fees">💰 查看 115 年收費與補助</button>
+          </div>
+        </div>
+
+        <div class="hero-dots" aria-label="實景橫幅切換">
+          <span class="hero-caption-pill" id="heroCaption">實景：陽光中庭綠地與全區無障礙走廊</span>
+          <button type="button" class="hero-dot active" data-slide="0" aria-label="顯示陽光中庭實景"></button>
+          <button type="button" class="hero-dot" data-slide="1" aria-label="顯示黃昏大門外觀"></button>
+          <button type="button" class="hero-dot" data-slide="2" aria-label="顯示專業護理站實景"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         主內容門戶區（左側常駐服務項目 ＋ 中間主畫面 ＋ 首頁右側快捷欄）
+         ================================================================= -->
+    <main class="page-body">
+      <div class="portal-grid" id="portalGrid">
+
+        <!-- ================= 左側常駐導覽欄（仿 cyja.org.tw） ================= -->
+        <aside class="left-sidebar" aria-label="機構服務項目導覽">
+          <div class="section-card">
+            <div class="folded-heading">
+              <h2 class="folded-heading-title">服務項目</h2>
+            </div>
+            <ul class="sidebar-menu-list">
+              <li>
+                <button type="button" class="sidebar-btn active" data-nav="home">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>首頁總覽</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="about">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>機構簡介</span>
+                  <span class="sidebar-tag">評鑑合格</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="news">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>最新消息</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="services">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>服務介紹</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="fees">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>收費標準</span>
+                  <span class="sidebar-tag">115年</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="environment">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>環境介紹</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="admission">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>入住須知</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="inquiry">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>入住諮詢</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="sidebar-btn" data-nav="activities">
+                  <span class="sidebar-btn-left"><span class="arrow">▸</span>活動花絮</span>
+                </button>
+              </li>
+            </ul>
+
+            <!-- 探訪時段與官方 LINE 預留卡 -->
+            <div class="visit-hours-mini" id="sidebarVisitBox">
+              <strong>🕒 每日探訪時間</strong>
+              <span id="visitMorningText">上午 09:00 – 11:30</span><br>
+              <span id="visitAfternoonText">下午 14:00 – 16:30</span><br>
+              <small id="visitNoteText" style="color: var(--accent); font-weight: 600;">※ 歡迎善用官方 LINE 或電話預約</small>
+            </div>
+
+            <div class="line-card">
+              <strong style="color: var(--primary); font-size: 0.94rem;">💬 官方 LINE 預約參觀</strong>
+              <div class="line-qr-box" data-lightbox-img="images/line-qrcode.jpg" data-lightbox-title="佑安長照中心・官方 LINE 預約參觀" data-lightbox-desc="請使用手機 LINE 掃描此 QR Code 加入佑安官方帳號，留言告知「長輩年齡、照護需求及希望參觀時段」，將由專人為您安排實地參訪、說明床位與 115 年政府住宿式機構補助資格。">
+                <img src="images/line-qrcode.jpg" alt="佑安長照中心官方 LINE 預約參觀 QR Code">
+              </div>
+              <small style="color: var(--text-muted); display: block; line-height: 1.5;">
+                點擊可放大掃碼<br>預約參觀・床位與補助諮詢
+              </small>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================= 中央主內容區（首頁＋8大單元切換） ================= -->
+        <div class="center-column">
+
+          <!-- ===============================================================
+               VIEW 0：首頁總覽（仿 cyja.org.tw 跑馬燈＋佈告欄＋最新消息＋活動輪播）
+               =============================================================== -->
+          <section class="view-panel active" id="view-home" aria-label="首頁總覽">
+            <!-- 重要公告跑馬燈 -->
+            <div class="marquee-box" role="region" aria-label="重要公告快訊">
+              <span class="marquee-label">最新快訊</span>
+              <div class="marquee-track-wrap">
+                <div class="marquee-track" id="homeMarqueeText">
+                  ★【115.12.01 機構公告】「安心寶」正式上線了！趕緊加入綁定官方 LINE，隨時掌握長輩健康與照護動態　｜　★【衛福部 115 年新制】住宿式機構使用者補助月增 5,000 元，全年最高可領 18 萬元　｜　★ 賀！本中心榮獲 115 年評鑑結果「合格」肯定　｜　★ 每日探訪時間：09:00–11:30、14:00–16:30（歡迎善用官方 LINE 或電話預約）
+                </div>
+              </div>
+            </div>
+
+            <!-- 機構核心數據一眼看懂 -->
+            <div class="highlight-strip">
+              <div class="stat-mini">
+                <div class="stat-mini-num">115 年</div>
+                <div class="stat-mini-label">政府評鑑「合格」</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-num">49 床</div>
+                <div class="stat-mini-label">含兩管照護 24 床</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-num">1,200+ ㎡</div>
+                <div class="stat-mini-label">戶外三合院庭院綠地</div>
+              </div>
+              <div class="stat-mini">
+                <div class="stat-mini-num">$31,150</div>
+                <div class="stat-mini-label">115 年每月基本費</div>
+              </div>
+            </div>
+
+            <!-- 佈告欄卡片（仿 cyja.org.tw） -->
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">佈告欄・佑安服務重點</h2>
+                <button type="button" class="more-link" data-nav="about">認識佑安 ▸</button>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  <span class="bullet-tri">▶</span>
+                  <button type="button" class="news-item-link" data-nav="environment">
+                    臺南少見「平面式三合院」全區無高低差，免搭電梯、自然通風採光佳
+                  </button>
+                </li>
+                <li>
+                  <span class="bullet-tri">▶</span>
+                  <button type="button" class="news-item-link" data-nav="services">
+                    24 小時護理師與照服員留守，提供鼻胃管、導尿管（兩管）照護及營養師膳食服務
+                  </button>
+                </li>
+                <li>
+                  <span class="bullet-tri">▶</span>
+                  <button type="button" class="news-item-link" data-nav="fees">
+                    115 年衛福部住宿式機構補助最高每年 18 萬元，本中心協助家屬了解申請資格
+                  </button>
+                </li>
+                <li>
+                  <span class="bullet-tri">▶</span>
+                  <button type="button" class="news-item-link" data-nav="admission">
+                    入住前體檢須包含胸部 X 光、血液及糞便檢查（糞便報告約需 5–7 日，請提早安排）
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- 最新消息卡片（仿 cyja.org.tw） -->
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">最新消息</h2>
+                <button type="button" class="more-link" data-nav="news">詳細 ▸</button>
+              </div>
+              <ul class="bullet-list" id="homeNewsList"></ul>
+            </div>
+
+            <!-- 活動花絮輪播卡片（仿 cyja.org.tw 活動剪影輪播） -->
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">活動花絮與環境實景</h2>
+                <button type="button" class="more-link" data-nav="activities">詳細 ▸</button>
+              </div>
+              <div class="carousel-grid" id="homeActivityCarousel"></div>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn" id="carouselPrev">‹ 上一頁</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+                <button type="button" class="carousel-btn" id="carouselNext">下一頁 ›</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 1：機構簡介（含立案公開資訊）
+               =============================================================== -->
+          <section class="view-panel" id="view-about" aria-label="機構簡介">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>機構簡介</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">機構簡介與照護理念</h2>
+              </div>
+
+              <div class="lead-quote">
+                <h3>「有陽光、有綠地、像家一樣的專業照護。」</h3>
+                <p>
+                  臺南市私立佑安老人長期照顧中心（養護型）設立於民國 107 年 4 月 18 日，座落於臺南市新營區寧靜巷弄內。
+                  我們打破傳統高樓長照機構的封閉與冰冷印象，以臺南少見的<strong>平面式三合院建築</strong>，
+                  讓長輩如同回到熟悉的老家，在溫潤的陽光、開闊的綠地與充滿尊嚴的陪伴中安享晚年。
+                </p>
+              </div>
+
+              <div class="gallery-grid" style="margin-top: 12px;">
+                <div class="gallery-card" data-lightbox-img="images/exterior-sunset.jpg" data-lightbox-title="佑安長照機構大門與三合院外觀" data-lightbox-desc="座落於臺南市新營區長榮路一段 530 巷 16 號，全平房三合院格局溫馨安心，夕陽餘暉下宛如熟悉的老家。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">機構實景照</span>
+                    <img src="images/exterior-sunset.jpg" alt="佑安長照機構大門與黃昏外觀實景">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>溫馨親切的三合院門面</h4>
+                    <p>獨立庭院門禁管理與平坦無障礙車道，方便家屬接送與輪椅進出。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-img="images/courtyard-sunny.jpg" data-lightbox-title="超過 1,200 平方公尺陽光綠地中庭" data-lightbox-desc="走出房門就是寬敞草坪、大樹與無障礙遮陽走廊，自然採光與對流通風極佳。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">機構實景照</span>
+                    <img src="images/courtyard-sunny.jpg" alt="佑安陽光中庭草坪與無障礙走廊實景">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>開闊綠意中庭與全區無障礙走廊</h4>
+                    <p>推開房門就能沐浴陽光、呼吸新鮮空氣，也是長輩每日復能散步的最佳場域。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="feature-3col">
+                <div class="feature-box">
+                  <div class="feature-icon">🏡</div>
+                  <h4>平面式三合院與全區無障礙</h4>
+                  <p>全平房設計，沒有讓長輩害怕的電梯，也免除停電與高樓逃生疑慮；從寢室、衛浴到庭院全區無高低差，輪椅與助行器皆可暢行無阻。</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-icon">🌿</div>
+                  <h4>專屬庭院與戶外主動復能</h4>
+                  <p>平房空氣對流佳、採光充足，寬敞綠地即是戶外復健場域，由照顧團隊一對一陪伴使用助行器、站立架等輔具，維持手腳機能並延緩退化。</p>
+                </div>
+                <div class="feature-box">
+                  <div class="feature-icon">☀️</div>
+                  <h4>明亮舒適的居室空間</h4>
+                  <p>每間寢室皆具自然採光與良好照明，配備可調整升降的專業醫護床；衛浴空間設有安全扶手與緊急呼叫系統，兼顧隱私與盥洗安全。</p>
+                </div>
+              </div>
+
+              <!-- 立案與公開資訊表 -->
+              <div class="folded-heading" id="license-section" style="margin-top: 26px;">
+                <h2 class="folded-heading-title">機構立案與政府公開資訊</h2>
+              </div>
+              <div class="table-wrap">
+                <table class="info-table">
+                  <tbody>
+                    <tr><th>機構全銜</th><td>臺南市私立佑安老人長期照顧中心（養護型）</td></tr>
+                    <tr><th>核准機關</th><td>臺南市政府社會局</td></tr>
+                    <tr><th>立案字號</th><td>南市社老字第 1140467739 號（民國 114 年 4 月 11 日換發）</td></tr>
+                    <tr><th>設立日期</th><td>民國 107 年 4 月 18 日</td></tr>
+                    <tr><th>服務項目</th><td>長期照顧機構－養護型</td></tr>
+                    <tr><th>評鑑結果</th><td><strong style="color: var(--primary);">115 年評鑑結果「合格」</strong></td></tr>
+                    <tr><th>負責人 ／ 業務負責人</th><td>負責人：黃椘玉 ／ 業務負責人：高郁涵</td></tr>
+                    <tr><th>機構統一編號</th><td>81400420</td></tr>
+                    <tr><th>核定業務規模</th><td>49 床（含鼻胃管、導尿管兩管照護 24 床）</td></tr>
+                    <tr><th>場地面積</th><td>土地面積 1,964.67 平方公尺；總樓地板面積 719.8 平方公尺（擁有超過 1,200 平方公尺戶外庭院與綠地）</td></tr>
+                    <tr><th>聯絡地址</th><td>73064 臺南市新營區長榮路一段 530 巷 16 號 1 樓</td></tr>
+                    <tr><th>電話 ／ 傳真 ／ 信箱</th><td>電話：(06) 632-5999 ｜ 傳真：(06) 632-5099 ｜ 信箱：youan530@gmail.com</td></tr>
+                    <tr><th>契約與保險揭露</th><td>提供至少 5 日契約審閱期（依消保法規定最長可至 30 日）；現場主動揭示設立許可證書及投保公共意外責任險證明文件，並提供定型化契約範本供家屬審閱。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 2：最新消息
+               =============================================================== -->
+          <section class="view-panel" id="view-news" aria-label="最新消息">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>最新消息</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">最新消息與機構公告</h2>
+              </div>
+
+              <div class="mohw-banner">
+                <span>🏛️ 已同步整理 <strong>衛生福利部長照專區（1966.gov.tw）</strong> 住宿型機構最新補助與政策消息</span>
+                <a href="https://1966.gov.tw/LTC/lp-6440-207.html" target="_blank" rel="noopener" class="more-link">前往衛福部 1966 原文列表 ↗</a>
+              </div>
+
+              <div class="pill-tabs" id="newsFilterTabs">
+                <button type="button" class="pill-tab active" data-news-cat="all">全部消息</button>
+                <button type="button" class="pill-tab" data-news-cat="衛福部住宿機構">衛福部住宿機構政策</button>
+                <button type="button" class="pill-tab" data-news-cat="機構公告">佑安機構公告</button>
+                <button type="button" class="pill-tab" data-news-cat="照護與探視">照護與探視</button>
+              </div>
+
+              <ul class="bullet-list" id="fullNewsList"></ul>
+
+              <div class="notice-box" style="margin-top: 18px;">
+                💡 <strong>說明：</strong>點擊任一則公告即可展開閱讀重點摘要；標示「衛福部住宿機構」之消息皆附有衛福部長照專區（1966.gov.tw）官方原文連結，方便家屬查閱最新申請須知與懶人包。
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 3：服務介紹
+               =============================================================== -->
+          <section class="view-panel" id="view-services" aria-label="服務介紹">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>服務介紹</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">核定服務對象</h2>
+              </div>
+              <p style="margin-top: 0;">
+                核定服務對象為照顧生活自理能力缺損需他人照顧之老人，或需<strong>鼻胃管、導尿管（兩管）</strong>護理服務需求之老人。須年滿 <strong>65 歲以上</strong>長者：
+              </p>
+              <div class="target-tags">
+                <div class="target-tag">🩺 慢性病或長期臥床需專人照顧者</div>
+                <div class="target-tag">🦽 術後療養、中風、癱瘓、脊椎損傷等行動不便者</div>
+                <div class="target-tag">🧠 失智症或腦部損傷失能者</div>
+                <div class="target-tag">🩹 需兩管照護者（鼻胃管、導尿管）</div>
+                <div class="target-tag">🏥 洗腎病患或癌症需長期照護者</div>
+              </div>
+
+              <div class="folded-heading" style="margin-top: 24px;">
+                <h2 class="folded-heading-title">專業照護團隊與日常服務</h2>
+              </div>
+
+              <div class="grid-2col">
+                <div class="service-card">
+                  <h4>🩺 1. 醫療與護理支援</h4>
+                  <ul>
+                    <li><strong>專業團隊留守：</strong>專業護理師與照顧服務員全天候團隊照護。</li>
+                    <li><strong>兩管專業照護：</strong>提供鼻胃管及導尿管（兩管）等專業護理服務（核定 24 床）。</li>
+                    <li><strong>跨專業團隊：</strong>特約醫師巡診（慢性病拿藥與健康監測）、藥師會診（用藥監控與建議）、專業社工提供福利諮詢與適應輔導。</li>
+                    <li><strong>預防與復健：</strong>依需求安排自費復健運動，並協助施打流感等預防疫苗。</li>
+                    <li><strong>緊急後送機制：</strong>鄰近醫院，遇緊急狀況能迅速反應並協助送醫。</li>
+                  </ul>
+                </div>
+
+                <div class="service-card">
+                  <h4>🍲 2. 膳食與營養照護</h4>
+                  <ul>
+                    <li><strong>專業營養師把關：</strong>負責住民個別營養評估、管灌處方、治療飲食設計與供膳監督。</li>
+                    <li><strong>證照廚務團隊：</strong>廚房工作人員皆領有餐飲技術士執照，重視食材衛生與新鮮。</li>
+                    <li><strong>多元膳食供應：</strong>提供一般膳食（每日三餐、點心及節慶加菜）及鼻胃管灌食服務。</li>
+                  </ul>
+                </div>
+
+                <div class="service-card">
+                  <h4>🛁 3. 生活與身體照顧</h4>
+                  <ul>
+                    <li><strong>環境清潔衛生：</strong>設有固定清潔人員打掃，由護理人員與照服員共同維護整潔環境。</li>
+                    <li><strong>日常細心護理：</strong>提供口腔護理、定時翻身及尿布更換、體溫量測、協助洗澡洗頭。</li>
+                    <li><strong>維持身體活動：</strong>視住民狀況協助下床活動，並結合戶外庭院進行輔具陪伴行走。</li>
+                    <li><strong>被服洗滌服務：</strong>被服及床單由機構統一提供並負責清洗更換。</li>
+                  </ul>
+                </div>
+
+                <div class="service-card">
+                  <h4>🎶 4. 休閒與文康活動</h4>
+                  <ul>
+                    <li><strong>豐富節慶團康：</strong>定期舉辦慶生會、團康活動、佳節慶祝、社區聯誼及戶外活動。</li>
+                    <li><strong>多元交誼設施：</strong>公共空間備有報紙、雜誌、電視、卡拉 OK 及影片欣賞，充實長輩日常。</li>
+                    <li><strong>自然療癒日常：</strong>善用平面三合院庭院，鼓勵長輩曬太陽、賞樹聊天，維持社交活力。</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div style="text-align: center; margin-top: 10px;">
+                <button type="button" class="btn-block-primary" style="max-width: 320px; margin: 0 auto;" data-nav="inquiry">
+                  💬 詢問長輩照護評估與床位現況
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 4：收費標準（115年1月起適用）
+               =============================================================== -->
+          <section class="view-panel" id="view-fees" aria-label="收費標準">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>收費標準</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">收費標準（自 115 年 1 月起適用）</h2>
+              </div>
+
+              <div class="fee-hero-box">
+                <div>
+                  <div style="font-size: 0.9rem; opacity: 0.92;">每月固定基本費用（含 24H 照護、三餐點心、衛生耗材與巡診掛號）</div>
+                  <div class="fee-price">NT$ 31,150 <span style="font-size: 1rem; font-weight: 500;">/ 月</span></div>
+                </div>
+                <button type="button" class="btn-primary-cta" data-nav="inquiry">📋 諮詢費用與政府補助</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 28%;">費用項目</th>
+                      <th style="width: 22%;">每月金額</th>
+                      <th>服務內容說明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>照護費</strong></td>
+                      <td>NT$ 23,000</td>
+                      <td>含 24 小時生活照顧、休閒文康活動及專業護理照顧服務</td>
+                    </tr>
+                    <tr>
+                      <td><strong>伙食費</strong></td>
+                      <td>NT$ 5,000</td>
+                      <td>含每日三餐、點心及節慶加菜（由專業營養師設計與監督）</td>
+                    </tr>
+                    <tr>
+                      <td><strong>衛生耗材包月</strong></td>
+                      <td>NT$ 3,000</td>
+                      <td>含日常基本衛生耗材與清運費</td>
+                    </tr>
+                    <tr>
+                      <td><strong>固定醫師巡診掛號費</strong></td>
+                      <td>NT$ 150</td>
+                      <td>特約醫師定期巡診掛號費</td>
+                    </tr>
+                    <tr class="fee-total-row">
+                      <td>每月固定基本費用合計</td>
+                      <td>NT$ 31,150</td>
+                      <td>自民國 115 年 1 月起適用</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="grid-2col">
+                <div class="service-card">
+                  <h4>🏛️ 115 年政府補助諮詢服務</h4>
+                  <p style="margin: 0; font-size: 0.93rem;">
+                    依衛福部 115 年「住宿式服務機構使用者補助方案」新制，長照需要等級 4 級以上或持有身心障礙中度以上證明者，自 115 年 1 月起每月最高補助 <strong>NT$ 15,000（全年最高 18 萬元）</strong>。本中心專業團隊可協助家屬了解資格與申請流程，減輕家庭照護負擔。
+                  </p>
+                </div>
+
+                <div class="service-card">
+                  <h4>📜 透明契約與權益保障</h4>
+                  <p style="margin: 0; font-size: 0.93rem;">
+                    本中心依消費者保護法規定，提供<strong>至少 5 日契約審閱期</strong>（最長可至 30 日），現場備有定型化契約範本、設立許可證書及公共意外責任險證明文件供家屬安心審閱。
+                  </p>
+                </div>
+              </div>
+
+              <div class="notice-box">
+                📌 <strong>補充說明：</strong>若有特殊管路照護耗材、自費復健運動、個別就醫交通或額外個人需求，將於現場參觀評估時向家屬清楚說明並載明於定型化契約中，絕無隱藏費用。
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 5：環境介紹（含實景燈箱＋預留實拍位）
+               =============================================================== -->
+          <section class="view-panel" id="view-environment" aria-label="環境介紹">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>環境介紹</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">環境介紹・平面式三合院空間</h2>
+              </div>
+
+              <div class="highlight-strip">
+                <div class="stat-mini">
+                  <div class="stat-mini-num">1,964.67 ㎡</div>
+                  <div class="stat-mini-label">總土地面積</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-num">719.8 ㎡</div>
+                  <div class="stat-mini-label">總樓地板面積</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-num">1,200+ ㎡</div>
+                  <div class="stat-mini-label">戶外庭院與綠地</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-num">全平房 1F</div>
+                  <div class="stat-mini-label">免電梯・無高低差</div>
+                </div>
+              </div>
+
+              <p>
+                點擊下方照片即可放大瀏覽。佑安擁有新營區難得一見的開闊平面三合院格局，讓長輩免去高樓封閉感，每日都能安全自在地親近陽光與微風：
+              </p>
+
+              <div class="gallery-grid" id="environmentGrid">
+                <div class="gallery-card" data-lightbox-img="images/courtyard-sunny.jpg" data-lightbox-title="戶外環境｜陽光綠地中庭與無障礙走廊" data-lightbox-desc="超過 1,200 平方公尺戶外空間，全區無高低差設計，輪椅與助行器暢行無阻，走出房門即可親近陽光與微風。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">戶外實景</span>
+                    <img src="images/courtyard-sunny.jpg" alt="陽光綠地中庭與無障礙走廊實景">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>1. 專屬陽光中庭與無障礙走廊</h4>
+                    <p>平房空氣對流佳、採光充足，走出房門就是開闊草坪與大樹遮陽走廊。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-img="images/exterior-sunset.jpg" data-lightbox-title="戶外環境｜平面式三合院外觀與大門入口" data-lightbox-desc="全平房無電梯設計，免除長輩對電梯的恐懼及停電、高樓逃生疑慮，門口設有平坦停車與接送區。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">戶外實景</span>
+                    <img src="images/exterior-sunset.jpg" alt="佑安長照機構大門與夕陽外觀實景">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>2. 平面式三合院與安全獨立門禁</h4>
+                    <p>無須搭乘電梯、無高樓逃生壓迫感，親切的三合院格局讓長輩就像回到熟悉的老家。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-img="images/outdoor-rehab.jpg" data-lightbox-title="戶外復能｜無障礙廊道與庭院主動復健" data-lightbox-desc="平房全區無高低差，長輩走出房門即可在寬敞遮陽廊道與庭院草地運用助行器、站立架等輔具進行主動復健行走，呼吸新鮮空氣並延緩機能退化。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">戶外復能</span>
+                    <img src="images/outdoor-rehab.jpg" style="object-position: center 22%;" alt="長輩於佑安三合院戶外無障礙廊道使用助行器主動復健">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>3. 戶外庭院與輔具主動復能場域</h4>
+                    <p>平房無高低差，走出房門就能在遮陽廊道與庭院使用助行器、站立架主動復健。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-img="images/nursing-station.jpg" data-lightbox-title="室內空間｜24 小時專業護理站" data-lightbox-desc="溫馨明亮的護理工作站，專業護理師與照顧服務員全天候留守，即時掌握住民健康狀況、用藥管理與鼻胃管／導尿管兩管專業照護。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">室內空間</span>
+                    <img src="images/nursing-station.jpg" style="object-position: center 25%;" alt="佑安長照中心明亮整潔的 24 小時專業護理站">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>4. 明亮專業的 24 小時護理站</h4>
+                    <p>護理團隊全天候留守，兼顧用藥安全監控、充電保管與緊急醫療應變。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-img="images/bedroom.jpg" data-lightbox-title="室內空間｜明亮採光居室空間" data-lightbox-desc="每間寢室皆擁有大片自然採光窗與溫馨床頭照明，配備可調整升降的專業醫護床與個人收納櫃，動線寬敞整潔。">
+                  <div class="gallery-media">
+                    <span class="photo-badge real">室內空間</span>
+                    <img src="images/bedroom.jpg" style="object-position: center 45%;" alt="佑安長照中心自然採光明亮居室與專業醫護床">
+                  </div>
+                  <div class="gallery-body">
+                    <h4>5. 明亮舒適的採光居室空間</h4>
+                    <p>自然採光與良好通風，配備可調升降專業醫護床、溫暖床頭燈與定期洗滌床單被服。</p>
+                  </div>
+                </div>
+
+                <div class="gallery-card" data-lightbox-title="室內空間｜全區無障礙安全衛浴" data-lightbox-desc="從寢室到衛浴全區無高低差，設有安全扶手、防滑地面與緊急呼叫系統，兼顧長輩隱私與盥洗安全。">
+                  <div class="gallery-media">
+                    <div class="placeholder-art">
+                      <div class="emoji-ico">🚿</div>
+                      <strong>無障礙安全衛浴設施</strong>
+                      <span>全區無高低差・安全扶手與緊急呼叫鈴</span>
+                    </div>
+                  </div>
+                  <div class="gallery-body">
+                    <h4>6. 安全扶手與緊急呼叫衛浴</h4>
+                    <p>全區無高低差設計，配備安全扶手與緊急呼叫系統，讓長輩洗澡如廁兼顧隱私與安全。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 6：入住須知（含互動勾選清單、體檢須知、公約與申訴）
+               =============================================================== -->
+          <section class="view-panel" id="view-admission" aria-label="入住須知">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>入住須知</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">入住流程與準備須知</h2>
+              </div>
+
+              <!-- 4 步驟流程 -->
+              <div class="steps-bar">
+                <div class="step-card">
+                  <div class="step-num">1</div>
+                  <h5>預約參觀諮詢</h5>
+                  <p>致電 (06) 632-5999 或線上預約現場參觀</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-num">2</div>
+                  <h5>長輩需求評估</h5>
+                  <p>了解健康狀況、管路護理需求與補助資格</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-num">3</div>
+                  <h5>契約審閱與體檢</h5>
+                  <p>提供 5–30 日契約審閱，並提早完成入住體檢</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-num">4</div>
+                  <h5>備妥物品入住</h5>
+                  <p>依清單備齊證件與繡名衣物，安心入住佑安</p>
+                </div>
+              </div>
+
+              <div class="notice-box">
+                ⚠️ <strong>入住前體檢重要提醒：</strong>體檢項目中之<strong>糞便檢查報告約需等候 5–7 日</strong>，建議家屬確定預計入住日期後提早至醫院安排檢查，以免影響入住時程。
+              </div>
+
+              <!-- 互動式勾選準備清單 -->
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                ✅ 以下清單支援<strong>直接點擊勾選</strong>，方便家屬準備入住資料時逐項核對：
+              </p>
+
+              <div class="checklist-group">
+                <h4>📄 一、入住必備文件 <small id="docCount" style="color: var(--text-muted); font-weight: 500;"></small></h4>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="doc"><span><strong>長輩與主要照顧者身分證</strong>（正本／影本）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="doc"><span>長輩健保卡</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="doc"><span><strong>長輩與主要照顧者印章</strong></span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="doc"><span>身心障礙手冊（若有請攜帶）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="doc"><span>3 個月內病歷摘要</span></label>
+              </div>
+
+              <div class="checklist-group">
+                <h4>🩺 二、入住前體檢項目（須於入住前完成） <small id="medCount" style="color: var(--text-muted); font-weight: 500;"></small></h4>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="med"><span><strong>胸部 X 光檢查</strong></span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="med"><span><strong>糞便檢查</strong>（桿菌性痢疾、阿米巴痢疾及寄生蟲感染檢查；報告約需 5–7 日）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="med"><span><strong>血液生化檢查</strong>（B 型肝炎、C 型肝炎、梅毒、愛滋）</span></label>
+              </div>
+
+              <div class="checklist-group">
+                <h4>🧳 三、個人物品準備 <small id="itemCount" style="color: var(--text-muted); font-weight: 500;"></small></h4>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="item"><span>換洗衣物、襪子、禦寒衣褲（<strong>請先繡上長輩姓名</strong>）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="item"><span>個人盥洗用品（牙膏、牙刷、漱口杯、毛巾、乳液、梳子、刮鬍刀、止滑拖鞋、臉盆等）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="item"><span>個人餐具：碗與湯匙</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="item"><span>日常個人藥物（連同藥袋／處方箋）</span></label>
+                <label class="check-item"><input type="checkbox" class="prep-check" data-group="item"><span>自備輪椅（若有行動輔具需求）</span></label>
+              </div>
+
+              <!-- 探視規範、生活公約與申訴管道 -->
+              <div class="folded-heading" style="margin-top: 26px;">
+                <h2 class="folded-heading-title">探視規範、生活安全公約與申訴管道</h2>
+              </div>
+
+              <details class="rule-item" open>
+                <summary>🕒 每日探訪時間（歡迎善用官方 LINE 或電話預約）</summary>
+                <div class="rule-body">
+                  每日開放探訪時段為：<strong>上午 09:00 – 11:30</strong>、<strong>下午 14:00 – 16:30</strong>。<br>
+                  為提供長輩舒適與流暢的探視安排，<strong>歡迎家屬善用官方 LINE 或致電 (06) 632-5999 提前預約探訪</strong>，共同維持長輩午休與夜間休息品質。
+                </div>
+              </details>
+
+              <details class="rule-item" open>
+                <summary>🛡️ 住民生活與用電安全公約重點</summary>
+                <div class="rule-body">
+                  <ul style="margin: 0; padding-left: 20px;">
+                    <li><strong>安全監護錄影：</strong>機構內（含病房）設有 24 小時動態錄影，僅供管理與事證保存，不作他用。</li>
+                    <li><strong>熄燈與 3C／充電規範：</strong>夜間 <strong>21:00 熄燈</strong>；3C 產品及 Wi-Fi 開放時間為 <strong>06:00–21:00</strong>。為維護用電安全，<strong>嚴禁於病房內充電</strong>，統一由護理站協助充電保管。</li>
+                    <li><strong>禁帶物品與安全管理：</strong>嚴禁自炊及攜帶高耗電電器（如電鍋、電磁爐、電暖器等）、菸酒與尖銳危險物品（如指甲剪等必要個人衛生用具，須交由護理人員統一保管）；貴重財物請勿留置機構。</li>
+                    <li><strong>外出請假手續：</strong>住民外出須由親友向當班護理人員辦理請假手續並填寫請假單。</li>
+                  </ul>
+                </div>
+              </details>
+
+              <details class="rule-item" open>
+                <summary>📮 申訴與意見反映管道</summary>
+                <div class="rule-body">
+                  我們重視每一位住民與家屬的聲音，支援<strong>口頭、電話、官方 LINE 或投書</strong>反映意見：
+                  <ul style="margin: 8px 0 0; padding-left: 20px;">
+                    <li><strong>機構申訴專線：</strong>(06) 632-5999</li>
+                    <li><strong>電子信箱：</strong><a href="mailto:youan530@gmail.com">youan530@gmail.com</a></li>
+                    <li><strong>實體意見箱／郵寄投書：</strong>73064 臺南市新營區長榮路一段 530 巷 16 號</li>
+                    <li><strong>外部主管機關：</strong>臺南市政府社會局 06-2991111、全國消費者服務專線 1950</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 7：入住諮詢（含聯絡資訊、互動表單與 Google 地圖）
+               =============================================================== -->
+          <section class="view-panel" id="view-inquiry" aria-label="入住諮詢">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>入住諮詢</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">線上預約參觀與入住諮詢</h2>
+              </div>
+
+              <div class="inquiry-layout">
+                <!-- 線上諮詢表單 -->
+                <form id="inquiryForm" novalidate>
+                  <p style="margin-top: 0; font-size: 0.92rem; color: var(--text-muted);">
+                    歡迎填寫以下資訊，或直接致電 <strong>(06) 632-5999</strong> 由專人為您說明床位現況、預約實地參觀與政府長照補助諮詢。
+                  </p>
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label for="fName">家屬聯絡姓名<span class="req">*</span></label>
+                      <input type="text" id="fName" placeholder="請輸入您的稱呼" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="fPhone">聯絡電話<span class="req">*</span></label>
+                      <input type="tel" id="fPhone" placeholder="例如：0912-345-678" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="fTime">方便聯繫時段</label>
+                      <select id="fTime">
+                        <option value="上午 09:00–12:00">上午 09:00–12:00</option>
+                        <option value="下午 14:00–17:00">下午 14:00–17:00</option>
+                        <option value="任何時段皆可">任何時段皆可</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="fType">諮詢項目</label>
+                      <select id="fType">
+                        <option value="預約現場參觀環境">預約現場參觀環境</option>
+                        <option value="詢問入住床位與費用">詢問入住床位與費用</option>
+                        <option value="政府長照補助資格諮詢">政府長照補助資格諮詢</option>
+                        <option value="兩管照護（鼻胃管／導尿管）評估">兩管照護（鼻胃管／導尿管）評估</option>
+                      </select>
+                    </div>
+                    <div class="form-field full">
+                      <label>長輩目前照護需求（可複選）</label>
+                      <div class="checkbox-row">
+                        <label><input type="checkbox" name="careNeed" value="日常生活協助"> 日常生活協助</label>
+                        <label><input type="checkbox" name="careNeed" value="行動不便／中風復能"> 行動不便／中風復能</label>
+                        <label><input type="checkbox" name="careNeed" value="失智照護"> 失智照護</label>
+                        <label><input type="checkbox" name="careNeed" value="鼻胃管／導尿管（兩管照護）"> 兩管照護（鼻胃管／導尿管）</label>
+                        <label><input type="checkbox" name="careNeed" value="洗腎／術後療養"> 洗腎／術後療養</label>
+                      </div>
+                    </div>
+                    <div class="form-field full">
+                      <label for="fNote">備註或預計參觀／入住時間</label>
+                      <textarea id="fNote" rows="4" placeholder="例如：長輩 78 歲、目前剛出院，希望本週六上午前往參觀環境..."></textarea>
+                    </div>
+                    <div class="form-field full">
+                      <button type="submit" class="btn-block-primary" style="padding: 12px;">
+                        📩 送出諮詢資料（預覽與轉寄信箱／複製貼 LINE）
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- 右側機構官方 LINE 預約、聯絡方式與地圖 -->
+                <div>
+                  <div class="line-booking-card">
+                    <div class="line-booking-qr" data-lightbox-img="images/line-qrcode.jpg" data-lightbox-title="佑安長照中心・官方 LINE 預約參觀" data-lightbox-desc="使用手機 LINE 掃描 QR Code 加入好友，留言告知「長輩年齡、照護需求（如是否需鼻胃管／導尿管照護）及希望參觀時段」，即有專人為您安排參觀與說明。">
+                      <img src="images/line-qrcode.jpg" alt="佑安官方 LINE 預約參觀 QR Code">
+                    </div>
+                    <div style="font-size: 0.88rem; line-height: 1.65;">
+                      <strong style="color: #069641; font-size: 1rem; display: block; margin-bottom: 4px;">💬 官方 LINE 掃碼預約參觀</strong>
+                      掃描左側 QR Code 加入佑安官方 LINE，留言告知：<br>
+                      1. 預計參觀日期與時段<br>
+                      2. 長輩年齡與照護需求（含兩管需求）<br>
+                      <small style="color: var(--text-muted);">（點擊 QR Code 可放大方便手機掃描）</small>
+                    </div>
+                  </div>
+
+                  <div class="service-card" style="margin-bottom: 16px;">
+                    <h4>📍 聯絡與交通資訊</h4>
+                    <div style="font-size: 0.92rem; line-height: 1.85;">
+                      <strong>機構地址：</strong>73064 臺南市新營區長榮路一段 530 巷 16 號 1 樓<br>
+                      <strong>諮詢專線：</strong><a href="tel:066325999" style="color: var(--accent); font-weight: 700;">(06) 632-5999</a><br>
+                      <strong>傳真號碼：</strong>(06) 632-5099<br>
+                      <strong>電子信箱：</strong><a href="mailto:youan530@gmail.com">youan530@gmail.com</a><br>
+                      <strong>探訪時間：</strong>每日 09:00–11:30、14:00–16:30（歡迎善用官方 LINE 或電話預約）
+                    </div>
+                    <div style="margin-top: 12px;">
+                      <a href="https://www.google.com/maps/search/?api=1&query=臺南市新營區長榮路一段530巷16號" target="_blank" rel="noopener" class="btn-block-primary" style="background: var(--accent);">
+                        🗺️ 開啟 Google 地圖導航
+                      </a>
+                    </div>
+                  </div>
+
+                  <iframe
+                    class="map-frame"
+                    title="臺南市私立佑安老人長期照顧中心地圖位置"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=73064%20臺南市新營區長榮路一段530巷16號&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               VIEW 8：活動花絮
+               =============================================================== -->
+          <section class="view-panel" id="view-activities" aria-label="活動花絮">
+            <div class="breadcrumb">
+              <button type="button" data-nav="home">首頁</button> › <span>活動花絮</span>
+            </div>
+
+            <div class="section-card">
+              <div class="folded-heading">
+                <h2 class="folded-heading-title">活動花絮與生活點滴</h2>
+              </div>
+
+              <div class="pill-tabs" id="activityFilterTabs">
+                <button type="button" class="pill-tab active" data-act-cat="all">全部花絮</button>
+                <button type="button" class="pill-tab" data-act-cat="慶生佳節">慶生佳節</button>
+                <button type="button" class="pill-tab" data-act-cat="戶外復能">戶外復能</button>
+                <button type="button" class="pill-tab" data-act-cat="照護日常">照護日常</button>
+                <button type="button" class="pill-tab" data-act-cat="庭院生活">庭院生活</button>
+              </div>
+
+              <div class="gallery-grid three-col" id="fullActivityGrid"></div>
+
+              <div class="notice-box" style="margin-top: 16px;">
+                📷 <strong>照片與紀錄說明：</strong>點擊任一張活動照片即可放大檢視完整畫面與溫馨紀實；佑安定期舉辦月度慶生會、戶外復能、卡拉 OK、佳節慶祝與社區聯誼，持續記錄長輩的笑容點滴。
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ================= 右側欄（僅首頁顯示，仿 cyja.org.tw） ================= -->
+        <aside class="right-sidebar" aria-label="聯絡與快速資訊">
+          <!-- 聯絡資訊卡片 -->
+          <div class="section-card">
+            <div class="folded-heading">
+              <h2 class="folded-heading-title">聯絡資訊</h2>
+            </div>
+            <a href="tel:066325999" class="hotline-display" title="手機點擊可直接撥號；電腦版請直接撥打 (06) 632-5999">
+              <span>📞</span> 06-632-5999
+            </a>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin: -4px 0 8px;">
+              （手機點號碼可直撥；電腦瀏覽請直接來電）
+            </div>
+            <div class="contact-meta">
+              傳真：(06) 632-5099<br>
+              地址：臺南市新營區長榮路一段 530 巷 16 號 1 樓<br>
+              信箱：youan530@gmail.com
+            </div>
+            <button type="button" class="btn-block-primary" data-nav="inquiry">📅 線上預約參觀／諮詢</button>
+            <button type="button" class="btn-line-cta" data-lightbox-img="images/line-qrcode.jpg" data-lightbox-title="佑安長照中心・官方 LINE 預約參觀" data-lightbox-desc="請使用手機 LINE 掃描此 QR Code 加入佑安官方帳號，即可直接線上預約參觀、詢問床位與 115 年政府補助。">
+              💬 掃碼加官方 LINE 預約參觀
+            </button>
+          </div>
+
+          <!-- 立案安心保障卡 -->
+          <div class="section-card">
+            <div class="folded-heading">
+              <h2 class="folded-heading-title">透明安心保障</h2>
+            </div>
+            <ul class="trust-list">
+              <li><span>🏅</span><div><strong>115 年評鑑「合格」</strong><br><small style="color:var(--text-muted)">臺南市政府社會局核准立案</small></div></li>
+              <li><span>📄</span><div><strong>立案字號公開透明</strong><br><small style="color:var(--text-muted)">南市社老字第 1140467739 號</small></div></li>
+              <li><span>🛡️</span><div><strong>5–30 日契約審閱期</strong><br><small style="color:var(--text-muted)">現場揭示許可證與意外責任險</small></div></li>
+            </ul>
+          </div>
+
+          <!-- 好站連結卡片（仿 cyja.org.tw 右下角特色） -->
+          <div class="section-card useful-links-card">
+            <div class="folded-heading">
+              <h2 class="folded-heading-title">好站連結</h2>
+            </div>
+            <a class="partner-link" href="https://sab.tainan.gov.tw/" target="_blank" rel="noopener">
+              <div>臺南市政府社會局<small>長照與老人福利政策查詢</small></div>
+              <span>↗</span>
+            </a>
+            <a class="partner-link" href="https://1966.gov.tw/LTC/lp-6440-207.html" target="_blank" rel="noopener">
+              <div>衛生福利部長照專區<small>1966 最新公告與住宿機構補助</small></div>
+              <span>↗</span>
+            </a>
+            <a class="partner-link" href="https://www.tada2002.org.tw/" target="_blank" rel="noopener">
+              <div>台灣失智症協會<small>失智照護資訊與家屬支持</small></div>
+              <span>↗</span>
+            </a>
+            <a class="partner-link" href="https://cpc.ey.gov.tw/" target="_blank" rel="noopener">
+              <div>全國消費者服務專線 1950<small>定型化契約與權益保護</small></div>
+              <span>↗</span>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- =================================================================
+         頁尾 Footer（仿 cyja.org.tw 飽和主題底條）
+         ================================================================= -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <address class="footer-address">
+          <strong>臺南市私立佑安老人長期照顧中心（養護型）</strong>
+          <div style="opacity: 0.88; font-size: 0.82rem; margin-bottom: 6px;">You-An Long-Term Care Center (Residential Care), Tainan</div>
+          地址：73064 臺南市新營區長榮路一段 530 巷 16 號 1 樓<br>
+          電話：<a href="tel:066325999">(06) 632-5999</a> ｜ 傳真：(06) 632-5099 ｜ 電子信箱：<a href="mailto:youan530@gmail.com">youan530@gmail.com</a><br>
+          立案字號：南市社老字第 1140467739 號（114.04.11 換發）｜ 統一編號：81400420 ｜ 115 年評鑑合格
+        </address>
+
+        <div class="footer-right">
+          <div class="footer-quick-links">
+            <button type="button" data-nav="about">公開資訊</button>
+            <button type="button" data-nav="fees">收費標準</button>
+            <button type="button" data-nav="admission">生活公約與申訴</button>
+            <button type="button" data-nav="inquiry">預約參觀</button>
+            <a href="https://app.pagescms.org" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; padding:4px 12px; border-radius:16px; font-size:0.82rem; display:inline-block;">🔐 後台管理</a>
+          </div>
+          <div>每日探訪時間：09:00–11:30 ／ 14:00–16:30（善用官方 LINE 或電話預約）</div>
+          <div style="opacity: 0.82;">© 臺南市私立佑安老人長期照顧中心（養護型）網頁設計初稿</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================================================================
+       手機側滑導覽抽屜（Offcanvas Drawer）
+       ================================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="手機版導覽選單">
+    <div class="drawer-head">
+      <strong>佑安長照中心・導覽</strong>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="關閉選單">✕</button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="#home" data-nav="home">🏠 首頁總覽 <span>›</span></a></li>
+      <li><a href="#about" data-nav="about">🏡 機構簡介與公開資訊 <span>›</span></a></li>
+      <li><a href="#news" data-nav="news">📢 最新消息 <span>›</span></a></li>
+      <li><a href="#services" data-nav="services">🩺 服務介紹 <span>›</span></a></li>
+      <li><a href="#fees" data-nav="fees">💰 收費標準（115年） <span>›</span></a></li>
+      <li><a href="#environment" data-nav="environment">🌿 環境介紹 <span>›</span></a></li>
+      <li><a href="#admission" data-nav="admission">📋 入住須知與公約 <span>›</span></a></li>
+      <li><a href="#inquiry" data-nav="inquiry">📞 入住諮詢與地圖 <span>›</span></a></li>
+      <li><a href="#activities" data-nav="activities">📸 活動花絮 <span>›</span></a></li>
+    </ul>
+    <div class="drawer-tools">
+      <button type="button" class="utility-pill" id="mobileThemeBtn" style="justify-content:center;">🎨 切換配色風格</button>
+      <button type="button" class="utility-pill" id="mobileFontBtn" style="justify-content:center;">🔍 切換標準／大字模式</button>
+    </div>
+  </aside>
+
+  <!-- 手機版底部固定快捷列 -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:066325999" class="msb-call">📞 電話諮詢 632-5999</a>
+    <button type="button" class="msb-consult" data-nav="inquiry">📅 線上預約參觀</button>
+  </div>
+
+  <!-- 回到頂端懸浮鈕（仿 cyja.org.tw） -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="回到頁面頂端" title="回到頂端">↑</button>
+
+  <!-- 共用詳細檢視彈窗（新聞閱讀／照片燈箱／表單送出預覽） -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">詳細內容</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-content" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       互動腳本（純原生 JavaScript，無須架設伺服器即可雙擊預覽）
+       ================================================================= -->
+  <script>
+    /* -----------------------------------------------------------------
+       資料區：正式上線時會自動優先讀取 data/*.json（由 Pages CMS 後台維護）；
+       若於本機直接雙擊 index.html（file://），則自動使用以下內建資料備援
+       ----------------------------------------------------------------- */
+    let NEWS_DATA = [
+      {
+        id: 0,
+        date: '115.12.01',
+        category: '機構公告',
+        urgent: true,
+        source: '佑安長照中心',
+        sourceUrl: 'https://www.jubo-health.com/products/familyline-residential',
+        sourceBtnLabel: '🔗 了解「智齡安心寶」功能介紹 ↗',
+        qrImage: 'images/anxinbao-line-qr.jpg',
+        qrCaption: '請使用手機 LINE 掃描此 QR Code 加入並完成安心寶綁定',
+        title: '🎉 安心寶上線了！趕緊加入綁定官方 LINE，即時掌握長輩健康與照護近況',
+        body: '好消息！本中心自 115 年 12 月 1 日起正式啟用「智齡安心寶（家人 LINE）」數位照護溝通服務。家屬無須額外下載 App，只要掃描下方 QR Code 加入並綁定官方 LINE，即可透過手機隨時查看長輩生理數值紀錄（體溫、血壓等）、外診就醫資訊與帳單收據，讓您即使忙碌也能零距離安心掌握長輩在佑安的每一天！'
+      },
+      {
+        id: 1,
+        date: '115.09.14',
+        category: '衛福部住宿機構',
+        urgent: true,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-87969-207.html',
+        title: '住宿式機構使用者補助月增 5,000 元，9/14 起開放申請、符合 3 條件免重新辦理',
+        body: '【資料來源：衛生福利部長期照顧司】115 年度「住宿式服務機構使用者補助方案」自 9 月 14 日起受理申請，追溯自 115 年 1 月 1 日起，入住住宿式機構之中、重度失能者每月補助增加 5,000 元，全年最高可領 18 萬元；身障者住宿式照顧費用補助每月亦提高 5,000 元。若符合「114 年度已核有補助資格」、「115 年度持續入住原住宿式機構」及「補助資格未變更」等 3 條件，免重新跑完整申請流程，僅須使用新版申請書送機構所在地縣市政府補正資料即可。'
+      },
+      {
+        id: 2,
+        date: '115.09.10',
+        category: '衛福部住宿機構',
+        urgent: true,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-87886-207.html',
+        title: '長照 3.0 中重度照顧支持升級：機構住民補助每年最高 18 萬（改採按月認列）',
+        body: '【資料來源：衛生福利部長期照顧司】衛福部啟動住宿式機構補助「雙軌升級」三大重點：(一) 長照需要等級 4 級以上，或持有身心障礙中度以上證明之住宿式機構住民，每月補助提高至 15,000 元，全年最高 18 萬元；(二) 原領有身障住宿補助且持中度以上證明者，不必換軌即可另申請每月 5,000 元加碼補助；(三) 由原制「按年累積 180 天」改為「按月認列」，當月實際入住達日曆天數二分之一以上即認列 1 個月，分上、下半年撥付，縮短補助到位時間。'
+      },
+      {
+        id: 3,
+        date: '115.05.10',
+        category: '機構公告',
+        urgent: true,
+        source: '佑安長照中心',
+        title: '賀！本中心榮獲 115 年老人福利機構評鑑「合格」肯定',
+        body: '感謝家屬的信任與全體護理師、照顧服務員、營養師、社工與行政同仁的用心付出！本中心於 115 年評鑑獲得「合格」肯定。佑安將持續秉持「有陽光、有綠地、像家一樣的專業照護」理念，守護每一位長輩的健康與尊嚴。'
+      },
+      {
+        id: 4,
+        date: '115.02.02',
+        category: '衛福部住宿機構',
+        urgent: false,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-85318-207.html',
+        title: '115–116 年度「出院準備銜接長照服務計畫」：縮短長輩出院銜接照護天數',
+        body: '【資料來源：衛生福利部長期照顧司】因應長照 3.0「積極長照復能，完善出院準備」目標，由參與醫院組織跨專業團隊，於長輩出院前即完成長照需要等級評估與長照服務媒合，目標將出院銜接長照服務天數縮短至平均 2 天，協助剛出院之長輩與家屬無縫銜接後續照護或機構入住。'
+      },
+      {
+        id: 5,
+        date: '115.01.01',
+        category: '機構公告',
+        urgent: false,
+        source: '佑安長照中心',
+        title: '115 年 1 月起收費標準公告（每月基本費 NT$ 31,150）暨補助諮詢服務',
+        body: '自民國 115 年 1 月起，本中心每月固定基本費用為 NT$ 31,150（含照護費 $23,000、伙食費 $5,000、衛生耗材包月 $3,000、固定醫師巡診掛號費 $150）。歡迎透過官方 LINE 或致電 (06) 632-5999，由本中心協助了解衛福部住宿式機構補助資格。'
+      },
+      {
+        id: 6,
+        date: '114.10.16',
+        category: '衛福部住宿機構',
+        urgent: false,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-84235-207.html',
+        title: '公告「衛生福利部建立住宿式長照機構與產學合作國際專班攬才留用試辦計畫」',
+        body: '【資料來源：衛生福利部長期照顧司】為充實住宿式長照機構專業照顧人力並穩定照顧品質，衛福部修訂發布「建立住宿式長照機構與產學合作國際專班攬才留用試辦計畫」，強化長照機構留才培育機制。'
+      },
+      {
+        id: 7,
+        date: '114.04.11',
+        category: '機構公告',
+        urgent: false,
+        source: '佑安長照中心',
+        title: '設立許可證書換發完成（南市社老字第 1140467739 號）暨契約審閱揭露',
+        body: '本中心已依臺南市政府社會局核准完成設立許可證書換發（字號：南市社老字第 1140467739 號），核定業務規模 49 床（含鼻胃管、導尿管兩管照護 24 床）。現場均主動揭示設立許可證書及公共意外責任險證明文件，並提供 5 至 30 日定型化契約審閱期。'
+      },
+      {
+        id: 8,
+        date: '115.03.18',
+        category: '照護與探視',
+        urgent: false,
+        source: '佑安長照中心',
+        title: '每日探訪時段與病房用電安全公約提醒',
+        body: '本中心每日探訪時間為上午 09:00–11:30 及下午 14:00–16:30，歡迎家屬善用官方 LINE 或致電 (06) 632-5999 提前預約探訪。為維護全體長輩安全，夜間 21:00 熄燈，3C 產品及 Wi-Fi 開放時間為 06:00–21:00；嚴禁於病房內充電，統一交由護理站協助充電保管，並請勿攜帶高耗電電器或尖銳物品。'
+      },
+      {
+        id: 9,
+        date: '113.09.04',
+        category: '衛福部住宿機構',
+        urgent: false,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-79837-207.html',
+        title: '公告衛生福利部「住宿機構照顧品質獎勵計畫」',
+        body: '【資料來源：衛生福利部長期照顧司】衛福部推動「住宿機構照顧品質獎勵計畫」，透過專業照護品質指標與評鑑激勵機制，鼓勵全國住宿式長照機構持續精進住民安全、個別化照顧與環境品質。'
+      },
+      {
+        id: 10,
+        date: '113.03.15',
+        category: '衛福部住宿機構',
+        urgent: false,
+        source: '衛福部長照專區 1966',
+        sourceUrl: 'https://1966.gov.tw/LTC/cp-6440-78036-207.html',
+        title: '長照機構定型化契約應記載及不得記載事項及定型化契約範本',
+        body: '【資料來源：衛生福利部長期照顧司】為保障住宿式長照機構住民與家屬權益，衛福部公告長照機構定型化契約應記載及不得記載事項及契約範本。佑安亦完整依循法令，提供至少 5 日（最長 30 日）契約審閱期供家屬詳閱。'
+      }
+    ];
+
+    let ACTIVITIES_DATA = [
+      {
+        id: 1,
+        date: '溫馨慶生',
+        category: '慶生佳節',
+        title: '長輩月度慶生會・歡笑與蛋糕時光',
+        image: 'images/birthday-activity.jpg',
+        imgPos: 'center 22%',
+        isReal: true,
+        desc: '每月為當月壽星舉辦溫馨慶生會，準備美味水果蛋糕與祝福手舉牌，在陽光灑落的交誼廳與工作人員、同儕們一起拍手歡唱生日快樂歌，留下滿滿幸福笑容。'
+      },
+      {
+        id: 2,
+        date: '主動復能',
+        category: '戶外復能',
+        title: '無障礙廊道與庭院・助行器主動復健',
+        image: 'images/outdoor-rehab.jpg',
+        imgPos: 'center 22%',
+        isReal: true,
+        desc: '全平房無高低差設計，走出房門即可在遮陽廊道與開闊庭院運用助行器、站立架等輔具進行主動復健行走，享受藍天陽光並維持下肢肌力、延緩退化。'
+      },
+      {
+        id: 3,
+        date: '陽光日常',
+        category: '庭院生活',
+        title: '開闊中庭散步與樹蔭下乘涼閒聊',
+        image: 'images/courtyard-sunny.jpg',
+        imgPos: 'center 50%',
+        isReal: true,
+        desc: '走出平房就是綠意盎然的寬敞中庭與遮陽無障礙走廊，長輩每天都能曬太陽、呼吸新鮮空氣，享受像回到老家三合院般的自在舒心。'
+      },
+      {
+        id: 4,
+        date: '24H 守護',
+        category: '照護日常',
+        title: '明亮專業護理站・全天候健康照護',
+        image: 'images/nursing-station.jpg',
+        imgPos: 'center 25%',
+        isReal: true,
+        desc: '專業護理師與照顧服務員 24 小時留守護理站，細心把關每日體溫量測、慢性病用藥安全、鼻胃管與導尿管（兩管）專業護理及特約醫師巡診紀錄。'
+      },
+      {
+        id: 5,
+        date: '溫馨居室',
+        category: '照護日常',
+        title: '自然採光居室・安穩舒適休憩環境',
+        image: 'images/bedroom.jpg',
+        imgPos: 'center 45%',
+        isReal: true,
+        desc: '每間居室皆有大片採光窗與溫馨鵝黃色窗簾、床頭柔光燈及可調升降專業醫護床，床單被服由機構定期清洗，兼顧採光、通風與居家溫暖氛圍。'
+      },
+      {
+        id: 6,
+        date: '黃昏微風',
+        category: '庭院生活',
+        title: '三合院夕陽時光與家屬探訪敘舊',
+        image: 'images/exterior-sunset.jpg',
+        imgPos: 'center 50%',
+        isReal: true,
+        desc: '傍晚微涼時分，長輩與前來探訪的家屬在親切平房庭院乘涼聊天，感受如同自家老宅般的溫暖陪伴與安心。'
+      }
+    ];
+
+    /* -----------------------------------------------------------------
+       1. 檢視頁籤切換（首頁 3 欄門戶 <-> 8 大單元 2 欄內頁）
+       ----------------------------------------------------------------- */
+    const VALID_VIEWS = ['home', 'about', 'news', 'services', 'fees', 'environment', 'admission', 'inquiry', 'activities'];
+    const portalGrid = document.getElementById('portalGrid');
+    const homeHero = document.getElementById('homeHero');
+
+    function switchView(viewName, scrollTargetId = null, updateHash = true) {
+      if (!VALID_VIEWS.includes(viewName)) viewName = 'home';
+
+      // 切換顯示內容區塊
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'view-' + viewName);
+      });
+
+      // 首頁顯示 Hero 與右側欄；內頁切換為 cyja.org.tw 風格 2 欄寬版
+      const isHome = viewName === 'home';
+      portalGrid.classList.toggle('subpage-mode', !isHome);
+      homeHero.style.display = isHome ? 'block' : 'none';
+
+      // 更新所有導覽列與側邊欄 active 狀態
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        const target = el.getAttribute('data-nav');
+        if (el.classList.contains('sidebar-btn') || el.classList.contains('nav-link') || el.closest('.drawer-nav')) {
+          el.classList.toggle('active', target === viewName);
+        }
+      });
+
+      // 若是子頁項目，讓頂部對應父選單也呈現高亮
+      if (['about', 'environment'].includes(viewName)) {
+        document.querySelector('.main-nav [data-nav="about"]')?.classList.add('active');
+      } else if (['services', 'fees', 'admission'].includes(viewName)) {
+        document.querySelector('.main-nav [data-nav="services"]')?.classList.add('active');
+      }
+
+      if (updateHash && window.location.hash !== '#' + viewName) {
+        history.replaceState(null, '', '#' + viewName);
+      }
+
+      closeMobileDrawer();
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          document.getElementById(scrollTargetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const navTrigger = e.target.closest('[data-nav]');
+      if (navTrigger) {
+        e.preventDefault();
+        const targetView = navTrigger.getAttribute('data-nav');
+        const scrollId = navTrigger.getAttribute('data-scroll');
+        switchView(targetView, scrollId);
+        return;
+      }
+
+      // 燈箱圖片點擊
+      const lbCard = e.target.closest('[data-lightbox-title]');
+      if (lbCard) {
+        openLightbox(
+          lbCard.getAttribute('data-lightbox-title'),
+          lbCard.getAttribute('data-lightbox-desc'),
+          lbCard.getAttribute('data-lightbox-img')
+        );
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashView = window.location.hash.replace('#', '');
+      if (VALID_VIEWS.includes(hashView)) {
+        switchView(hashView, null, false);
+      }
+    });
+
+    /* -----------------------------------------------------------------
+       2. 配色預覽切換（庭院暖綠 <-> 溫馨粉櫻）與大字模式
+       ----------------------------------------------------------------- */
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeNameText = document.getElementById('themeNameText');
+    const fontToggleBtn = document.getElementById('fontToggleBtn');
+    const fontSizeText = document.getElementById('fontSizeText');
+
+    function toggleTheme() {
+      const isSakura = document.body.classList.toggle('theme-sakura');
+      themeNameText.textContent = isSakura ? '溫馨粉櫻' : '庭院暖綠';
+      themeToggleBtn.classList.toggle('active-mode', isSakura);
+    }
+
+    function toggleFontSize() {
+      const isLarge = document.documentElement.classList.toggle('font-large');
+      fontSizeText.textContent = isLarge ? '大字模式' : '標準';
+      fontToggleBtn.classList.toggle('active-mode', isLarge);
+    }
+
+    themeToggleBtn.addEventListener('click', toggleTheme);
+    document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+    fontToggleBtn.addEventListener('click', toggleFontSize);
+    document.getElementById('mobileFontBtn').addEventListener('click', toggleFontSize);
+
+    /* -----------------------------------------------------------------
+       3. 首頁 Hero 雙圖自動輪播
+       ----------------------------------------------------------------- */
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    const heroDots = document.querySelectorAll('.hero-dot');
+    const heroCaption = document.getElementById('heroCaption');
+    let heroIndex = 0;
+
+    function setHeroSlide(idx) {
+      heroIndex = idx % heroSlides.length;
+      heroSlides.forEach((s, i) => s.classList.toggle('active', i === heroIndex));
+      heroDots.forEach((d, i) => d.classList.toggle('active', i === heroIndex));
+      heroCaption.textContent = heroSlides[heroIndex].getAttribute('data-caption');
+    }
+
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => setHeroSlide(Number(dot.dataset.slide)));
+    });
+
+    setInterval(() => {
+      if (homeHero.style.display !== 'none') {
+        setHeroSlide(heroIndex + 1);
+      }
+    }, 6500);
+
+    /* -----------------------------------------------------------------
+       4. 渲染最新消息（首頁 4 則 + 完整消息頁與分類篩選）
+       ----------------------------------------------------------------- */
+    function createNewsRow(item) {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span class="bullet-tri">▶</span>
+        <span class="news-date">${item.date}</span>
+        <span class="news-cat ${item.urgent ? 'urgent' : ''}">${item.category}</span>
+        <button type="button" class="news-item-link">${item.title}</button>
+      `;
+      li.querySelector('button').addEventListener('click', () => {
+        const qrPath = item.qrImage ? normalizeImgPath(item.qrImage) : '';
+        const qrBlock = qrPath
+          ? `<div style="margin-top:16px; padding:14px; background:var(--primary-soft); border:1px dashed var(--primary-border); border-radius:10px; text-align:center;">
+               <img src="${qrPath}" alt="官方 LINE 綁定 QR Code" style="width:190px; height:190px; margin:0 auto 8px; background:#FFFFFF; padding:8px; border-radius:10px; border:1px solid var(--border-light); object-fit:contain;">
+               <div style="font-size:0.86rem; font-weight:600; color:#069641;">${item.qrCaption || '掃描 QR Code 加入官方 LINE'}</div>
+             </div>`
+          : '';
+        const sourceBtn = item.sourceUrl
+          ? `<div style="margin-top:16px;"><a href="${item.sourceUrl}" target="_blank" rel="noopener" class="btn-block-primary" style="max-width:320px; margin:0 auto;">${item.sourceBtnLabel || '🏛️ 前往衛福部 1966 原文公告 ↗'}</a></div>`
+          : '';
+        openModal(
+          item.title,
+          `<p style="color:var(--text-muted); font-size:0.86rem; margin-top:0;">發布日期：${item.date} ｜ 分類：${item.category}${item.source ? ' ｜ 來源：' + item.source : ''}</p>
+           <p style="margin-bottom:0;">${item.body}</p>${qrBlock}${sourceBtn}`
+        );
+      });
+      return li;
+    }
+
+    function normalizeImgPath(src) {
+      if (!src) return '';
+      if (/^https?:\/\//i.test(src)) return src;
+      return src.replace(/^\/+/, '');
+    }
+
+    function renderNews(cat = 'all') {
+      const homeList = document.getElementById('homeNewsList');
+      homeList.innerHTML = '';
+      NEWS_DATA.slice(0, 5).forEach(item => homeList.appendChild(createNewsRow(item)));
+
+      const fullList = document.getElementById('fullNewsList');
+      fullList.innerHTML = '';
+      const filtered = cat === 'all' ? NEWS_DATA : NEWS_DATA.filter(n => n.category === cat);
+      filtered.forEach(item => fullList.appendChild(createNewsRow(item)));
+    }
+
+    document.getElementById('newsFilterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-news-cat]');
+      if (!btn) return;
+      document.querySelectorAll('#newsFilterTabs .pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderNews(btn.dataset.newsCat);
+    });
+
+    /* -----------------------------------------------------------------
+       5. 渲染活動花絮（首頁 3 欄輪播 + 活動花絮完整篩選頁）
+       ----------------------------------------------------------------- */
+    let carouselPage = 0;
+    const perPage = 3;
+
+    function getTotalCarouselPages() {
+      return Math.max(1, Math.ceil(ACTIVITIES_DATA.length / perPage));
+    }
+
+    function buildThumbHTML(act) {
+      if (act.image) {
+        const imgSrc = normalizeImgPath(act.image);
+        const posStyle = act.imgPos ? ` style="object-position: ${act.imgPos};"` : '';
+        return `<span class="photo-badge real">${act.category}</span><img src="${imgSrc}"${posStyle} alt="${act.title}">`;
+      }
+      return `<div class="placeholder-art"><div class="emoji-ico">${act.emoji || '📷'}</div><strong style="font-size:0.86rem;">${act.category}</strong><span>實拍替換區</span></div>`;
+    }
+
+    function renderHomeCarousel() {
+      const wrap = document.getElementById('homeActivityCarousel');
+      const dotsWrap = document.getElementById('carouselDots');
+      const totalCarouselPages = getTotalCarouselPages();
+      if (carouselPage >= totalCarouselPages) carouselPage = 0;
+      wrap.innerHTML = '';
+      dotsWrap.innerHTML = '';
+
+      const start = carouselPage * perPage;
+      const slice = ACTIVITIES_DATA.slice(start, start + perPage);
+      slice.forEach(act => {
+        const card = document.createElement('div');
+        card.className = 'activity-mini-card';
+        card.innerHTML = `
+          <div class="activity-thumb">${buildThumbHTML(act)}</div>
+          <div class="activity-caption">
+            <small>${act.date}・${act.category}</small>
+            <strong>${act.title}</strong>
+          </div>
+        `;
+        card.addEventListener('click', () => openLightbox(act.title, act.desc, act.image ? normalizeImgPath(act.image) : null));
+        wrap.appendChild(card);
+      });
+
+      for (let i = 0; i < totalCarouselPages; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'c-dot' + (i === carouselPage ? ' active' : '');
+        dot.setAttribute('aria-label', `第 ${i + 1} 頁活動`);
+        dot.addEventListener('click', () => {
+          carouselPage = i;
+          renderHomeCarousel();
+        });
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    document.getElementById('carouselPrev').addEventListener('click', () => {
+      const total = getTotalCarouselPages();
+      carouselPage = (carouselPage - 1 + total) % total;
+      renderHomeCarousel();
+    });
+
+    document.getElementById('carouselNext').addEventListener('click', () => {
+      const total = getTotalCarouselPages();
+      carouselPage = (carouselPage + 1) % total;
+      renderHomeCarousel();
+    });
+
+    function renderFullActivities(cat = 'all') {
+      const grid = document.getElementById('fullActivityGrid');
+      grid.innerHTML = '';
+      const filtered = cat === 'all' ? ACTIVITIES_DATA : ACTIVITIES_DATA.filter(a => a.category === cat);
+      filtered.forEach(act => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        card.innerHTML = `
+          <div class="gallery-media">${buildThumbHTML(act)}</div>
+          <div class="gallery-body">
+            <small style="color: var(--accent); font-weight: 600;">${act.category} ｜ ${act.date}</small>
+            <h4 style="margin-top: 4px;">${act.title}</h4>
+            <p>${act.desc}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => openLightbox(act.title, act.desc, act.image ? normalizeImgPath(act.image) : null));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderEnvironment(items) {
+      if (!Array.isArray(items) || items.length === 0) return;
+      const grid = document.getElementById('environmentGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      items.forEach(item => {
+        const imgSrc = normalizeImgPath(item.image);
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        const mediaHtml = imgSrc
+          ? `<span class="photo-badge real">${item.badge || '機構實景'}</span><img src="${imgSrc}" style="object-position: ${item.imgPos || 'center 50%'};" alt="${item.title}">`
+          : `<div class="placeholder-art"><div class="emoji-ico">🚿</div><strong>${item.title}</strong><span>${item.badge || '無障礙設施'}</span></div>`;
+        card.innerHTML = `
+          <div class="gallery-media">${mediaHtml}</div>
+          <div class="gallery-body">
+            <h4>${item.title}</h4>
+            <p>${item.shortDesc || ''}</p>
+          </div>
+        `;
+        card.addEventListener('click', () => openLightbox(`${item.badge || '環境介紹'}｜${item.title}`, item.fullDesc || item.shortDesc || '', imgSrc || null));
+        grid.appendChild(card);
+      });
+    }
+
+    function applySiteConfig(cfg) {
+      if (!cfg) return;
+      if (cfg.marquee) {
+        const el = document.getElementById('homeMarqueeText');
+        if (el) el.textContent = cfg.marquee;
+      }
+      if (cfg.visitHoursMorning) {
+        const el = document.getElementById('visitMorningText');
+        if (el) el.textContent = cfg.visitHoursMorning;
+      }
+      if (cfg.visitHoursAfternoon) {
+        const el = document.getElementById('visitAfternoonText');
+        if (el) el.textContent = cfg.visitHoursAfternoon;
+      }
+      if (cfg.visitNote) {
+        const el = document.getElementById('visitNoteText');
+        if (el) el.textContent = cfg.visitNote;
+      }
+    }
+
+    /* 自動讀取 Pages CMS 後台維護的 JSON 資料檔（HTTP/HTTPS 模式下生效） */
+    async function loadCMSData() {
+      if (window.location.protocol === 'file:') return;
+      const opts = { cache: 'no-cache' };
+      try {
+        const [newsRes, actRes, envRes, siteRes] = await Promise.all([
+          fetch('data/news.json', opts).catch(() => null),
+          fetch('data/activities.json', opts).catch(() => null),
+          fetch('data/environment.json', opts).catch(() => null),
+          fetch('data/site.json', opts).catch(() => null)
+        ]);
+
+        if (newsRes && newsRes.ok) {
+          const data = await newsRes.json();
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            NEWS_DATA = data.items;
+            const activeCat = document.querySelector('#newsFilterTabs .pill-tab.active')?.dataset.newsCat || 'all';
+            renderNews(activeCat);
+          }
+        }
+        if (actRes && actRes.ok) {
+          const data = await actRes.json();
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            ACTIVITIES_DATA = data.items;
+            renderHomeCarousel();
+            const activeActCat = document.querySelector('#activityFilterTabs .pill-tab.active')?.dataset.actCat || 'all';
+            renderFullActivities(activeActCat);
+          }
+        }
+        if (envRes && envRes.ok) {
+          const data = await envRes.json();
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            renderEnvironment(data.items);
+          }
+        }
+        if (siteRes && siteRes.ok) {
+          const cfg = await siteRes.json();
+          applySiteConfig(cfg);
+        }
+      } catch (_) {
+        /* 讀取失敗時自動維持內建備援資料 */
+      }
+    }
+
+    document.getElementById('activityFilterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act-cat]');
+      if (!btn) return;
+      document.querySelectorAll('#activityFilterTabs .pill-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFullActivities(btn.dataset.actCat);
+    });
+
+    /* -----------------------------------------------------------------
+       6. 入住須知互動檢核表計數器
+       ----------------------------------------------------------------- */
+    function updateCheckCounts() {
+      ['doc', 'med', 'item'].forEach(group => {
+        const all = document.querySelectorAll(`.prep-check[data-group="${group}"]`);
+        const checked = document.querySelectorAll(`.prep-check[data-group="${group}"]:checked`);
+        const el = document.getElementById(group + 'Count');
+        if (el) el.textContent = `已完成 ${checked.length} / ${all.length}`;
+      });
+    }
+
+    document.querySelectorAll('.prep-check').forEach(cb => cb.addEventListener('change', updateCheckCounts));
+
+    /* -----------------------------------------------------------------
+       7. 入住諮詢表單互動處理（靜態預覽＋一鍵帶入信箱／複製文字）
+       ----------------------------------------------------------------- */
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const phone = document.getElementById('fPhone').value.trim();
+      const time = document.getElementById('fTime').value;
+      const type = document.getElementById('fType').value;
+      const note = document.getElementById('fNote').value.trim() || '無';
+      const needs = Array.from(document.querySelectorAll('input[name="careNeed"]:checked')).map(i => i.value);
+
+      if (!name || !phone) {
+        openModal('請填寫必填欄位', '<p>請先填寫<strong>家屬聯絡姓名</strong>與<strong>聯絡電話</strong>，以便專人與您聯繫。</p>');
+        return;
+      }
+
+      const summaryText =
+`【佑安長照中心・線上入住諮詢】
+家屬姓名：${name}
+聯絡電話：${phone}
+方便聯繫時段：${time}
+諮詢項目：${type}
+長輩照護需求：${needs.length ? needs.join('、') : '現場說明'}
+備註說明：${note}`;
+
+      const subject = '佑安長照中心入住諮詢 - ' + name;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=youan530@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
+      const mailtoHref = `mailto:youan530@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
+
+      openModal(
+        '✅ 已整理您的諮詢內容',
+        `<p style="margin-top:0;">請選擇下方任一種最方便的方式將諮詢內容傳送給佑安（<strong>建議使用 Gmail 網頁版或複製貼到官方 LINE</strong>，在電腦上無須另外安裝收信軟體即可立即送出）：</p>
+         <pre style="background:var(--primary-soft); padding:12px 14px; border-radius:8px; white-space:pre-wrap; font-family:inherit; font-size:0.9rem; border:1px solid var(--primary-border);">${summaryText}</pre>
+         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+           <a href="${gmailHref}" target="_blank" rel="noopener" class="btn-block-primary" style="flex:1; min-width:200px;">🌐 用 Gmail 網頁版直接寄出</a>
+           <button type="button" id="copyInquiryBtn" class="btn-block-primary" style="flex:1; min-width:200px; background:#06C755;">📋 一鍵複製（貼至官方 LINE）</button>
+         </div>
+         <div style="margin-top:10px; text-align:center;">
+           <a href="${mailtoHref}" style="font-size:0.86rem; text-decoration:underline;">或呼叫電腦／手機內建信箱程式（Outlook / Apple Mail）寄送至 youan530@gmail.com</a>
+         </div>
+         <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-light); display:flex; align-items:center; gap:12px;">
+           <img src="images/line-qrcode.jpg" alt="佑安官方 LINE QR Code" style="width:76px; height:76px; margin:0; border:1px solid var(--border-light); border-radius:8px; padding:3px; flex-shrink:0;">
+           <div style="font-size:0.84rem; color:var(--text-muted); line-height:1.55;">
+             <strong style="color:#069641;">掃碼加入佑安官方 LINE</strong><br>
+             點擊上方「一鍵複製」後，直接貼到佑安官方 LINE 對話視窗，即可快速完成預約參觀或諮詢！
+           </div>
+         </div>`
+      );
+
+      document.getElementById('copyInquiryBtn')?.addEventListener('click', () => {
+        const btn = document.getElementById('copyInquiryBtn');
+        const onCopied = () => { if (btn) btn.textContent = '✓ 已複製！請直接貼上給佑安'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).then(onCopied).catch(() => fallbackCopy(summaryText, onCopied));
+        } else {
+          fallbackCopy(summaryText, onCopied);
+        }
+      });
+    });
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    /* -----------------------------------------------------------------
+       8. 彈窗 Modal、手機抽屜與回到頂端按鈕
+       ----------------------------------------------------------------- */
+    const appModal = document.getElementById('appModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    function openModal(title, htmlContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      appModal.classList.add('open');
+    }
+
+    function openLightbox(title, desc, imgSrc) {
+      const imgHtml = imgSrc ? `<img src="${imgSrc}" alt="${title}">` : '';
+      openModal(title, `${imgHtml}<p style="margin:0;">${desc}</p>`);
+    }
+
+    function closeModal() {
+      appModal.classList.remove('open');
+    }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    appModal.addEventListener('click', (e) => {
+      if (e.target === appModal) closeModal();
+    });
+
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openMobileDrawer() {
+      mobileDrawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openMobileDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeMobileDrawer);
+    drawerBackdrop.addEventListener('click', closeMobileDrawer);
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('show', window.scrollY > 240);
+    });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* 初始化渲染並同步讀取後台 JSON 資料 */
+    renderNews('all');
+    renderHomeCarousel();
+    renderFullActivities('all');
+    updateCheckCounts();
+    loadCMSData();
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (VALID_VIEWS.includes(initialHash)) {
+      switchView(initialHash, null, false);
+    }
+  </script>
+</body>
+</html>

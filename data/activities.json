@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "date": "溫馨慶生",
+      "category": "慶生佳節",
+      "title": "長輩月度慶生會・歡笑與蛋糕時光",
+      "image": "images/birthday-activity.jpg",
+      "imgPos": "center 22%",
+      "desc": "每月為當月壽星舉辦溫馨慶生會，準備美味水果蛋糕與祝福手舉牌，在陽光灑落的交誼廳與工作人員、同儕們一起拍手歡唱生日快樂歌，留下滿滿幸福笑容。"
+    },
+    {
+      "date": "主動復能",
+      "category": "戶外復能",
+      "title": "無障礙廊道與庭院・助行器主動復健",
+      "image": "images/outdoor-rehab.jpg",
+      "imgPos": "center 22%",
+      "desc": "全平房無高低差設計，走出房門即可在遮陽廊道與開闊庭院運用助行器、站立架等輔具進行主動復健行走，享受藍天陽光並維持下肢肌力、延緩退化。"
+    },
+    {
+      "date": "陽光日常",
+      "category": "庭院生活",
+      "title": "開闊中庭散步與樹蔭下乘涼閒聊",
+      "image": "images/courtyard-sunny.jpg",
+      "imgPos": "center 50%",
+      "desc": "走出平房就是綠意盎然的寬敞中庭與遮陽無障礙走廊，長輩每天都能曬太陽、呼吸新鮮空氣，享受像回到老家三合院般的自在舒心。"
+    },
+    {
+      "date": "24H 守護",
+      "category": "照護日常",
+      "title": "明亮專業護理站・全天候健康照護",
+      "image": "images/nursing-station.jpg",
+      "imgPos": "center 22%",
+      "desc": "專業護理師與照顧服務員 24 小時留守護理站，細心把關每日體溫量測、慢性病用藥安全、鼻胃管與導尿管（兩管）專業護理及特約醫師巡診紀錄。"
+    },
+    {
+      "date": "溫馨居室",
+      "category": "照護日常",
+      "title": "自然採光居室・安穩舒適休憩環境",
+      "image": "images/bedroom.jpg",
+      "imgPos": "center 50%",
+      "desc": "每間居室皆有大片採光窗與溫馨鵝黃色窗簾、床頭柔光燈及可調升降專業醫護床，床單被服由機構定期清洗，兼顧採光、通風與居家溫暖氛圍。"
+    },
+    {
+      "date": "黃昏微風",
+      "category": "庭院生活",
+      "title": "三合院夕陽時光與家屬探訪敘舊",
+      "image": "images/exterior-sunset.jpg",
+      "imgPos": "center 50%",
+      "desc": "傍晚微涼時分，長輩與前來探訪的家屬在親切平房庭院乘涼聊天，感受如同自家老宅般的溫暖陪伴與安心。"
+    }
+  ]
+}
