@@ -1,1 +1,194 @@
+# =====================================================================
+# 臺南市私立佑安老人長期照顧中心（養護型）— Pages CMS 可視化後台設定
+# 登入後台網址：https://app.pagescms.org
+# 說明：同仁登入 GitHub 帳號即可於網頁介面新增公告、上傳照片，無須寫程式
+# =====================================================================
+
+media:
+  input: images
+  output: images
+
+content:
+  # -------------------------------------------------------------------
+  # 1. 最新消息與機構公告
+  # -------------------------------------------------------------------
+  - name: news
+    label: 📢 最新消息與機構公告
+    type: file
+    path: data/news.json
+    format: json
+    fields:
+      - name: items
+        label: 公告清單（最上方會優先顯示於首頁）
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: 發布日期（民國格式，例：115.12.01）
+            type: string
+            required: true
+          - name: category
+            label: 公告分類
+            type: select
+            required: true
+            options:
+              values:
+                - 機構公告
+                - 衛福部住宿機構
+                - 照護與探視
+          - name: urgent
+            label: 標示為重要強調（醒目紅字標籤）
+            type: boolean
+            default: false
+          - name: title
+            label: 公告標題
+            type: string
+            required: true
+          - name: body
+            label: 公告詳細內容
+            type: text
+            required: true
+          - name: source
+            label: 發布單位／資料來源（選填）
+            type: string
+            default: 佑安長照中心
+          - name: qrImage
+            label: 附加圖片或 QR Code（選填，可直接上傳）
+            type: image
+          - name: qrCaption
+            label: 附加圖片說明文字（選填）
+            type: string
+          - name: sourceUrl
+            label: 外部參考連結（選填，例：衛福部或安心寶網址）
+            type: string
+          - name: sourceBtnLabel
+            label: 連結按鈕文字（選填）
+            type: string
+
+  # -------------------------------------------------------------------
+  # 2. 活動花絮與生活照片
+  # -------------------------------------------------------------------
+  - name: activities
+    label: 📸 活動花絮與生活照片
+    type: file
+    path: data/activities.json
+    format: json
+    fields:
+      - name: items
+        label: 活動花絮清單（前 3 筆會優先出現在首頁輪播）
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: 活動日期或標籤（例：115.12 慶生會、主動復能）
+            type: string
+            required: true
+          - name: category
+            label: 活動分類
+            type: select
+            required: true
+            options:
+              values:
+                - 慶生佳節
+                - 戶外復能
+                - 照護日常
+                - 庭院生活
+          - name: title
+            label: 活動標題
+            type: string
+            required: true
+          - name: image
+            label: 活動照片（可直接點擊上傳）
+            type: image
+            required: true
+          - name: imgPos
+            label: 照片構圖對齊（人像建議選「偏上」避免切到臉）
+            type: select
+            default: center 22%
+            options:
+              values:
+                - center 22%
+                - center 50%
+                - center 75%
+          - name: desc
+            label: 活動內容說明
+            type: text
+            required: true
+
+  # -------------------------------------------------------------------
+  # 3. 環境介紹實景照片
+  # -------------------------------------------------------------------
+  - name: environment
+    label: 🏡 環境介紹實景照片
+    type: file
+    path: data/environment.json
+    format: json
+    fields:
+      - name: items
+        label: 環境空間卡片清單
+        type: object
+        list: true
+        fields:
+          - name: badge
+            label: 空間標籤（例：戶外實景、室內空間、戶外復能）
+            type: string
+            required: true
+          - name: title
+            label: 空間標題
+            type: string
+            required: true
+          - name: shortDesc
+            label: 卡片簡短說明
+            type: text
+            required: true
+          - name: fullDesc
+            label: 點擊放大後的詳細說明
+            type: text
+            required: true
+          - name: image
+            label: 環境實景照片（若暫無照片可留空）
+            type: image
+          - name: imgPos
+            label: 照片構圖對齊
+            type: select
+            default: center 50%
+            options:
+              values:
+                - center 22%
+                - center 50%
+                - center 75%
+
+  # -------------------------------------------------------------------
+  # 4. 網站基本設定與首頁跑馬燈
+  # -------------------------------------------------------------------
+  - name: site
+    label: ⚙️ 首頁跑馬燈與常用資訊
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: marquee
+        label: 首頁最新快訊跑馬燈文字
+        type: text
+        required: true
+      - name: visitHoursMorning
+        label: 上午探訪時段
+        type: string
+        default: 上午 09:00 – 11:30
+      - name: visitHoursAfternoon
+        label: 下午探訪時段
+        type: string
+        default: 下午 14:00 – 16:30
+      - name: visitNote
+        label: 探訪預約提醒文字
+        type: string
+        default: ※ 歡迎善用官方 LINE 或電話預約
+      - name: evalResult
+        label: 評鑑結果標章文字
+        type: string
+        default: 115 年評鑑合格
+      - name: monthlyFeeLabel
+        label: 每月固定基本費用顯示（例：NT$ 31,150）
+        type: string
+        default: NT$ 31,150
 
