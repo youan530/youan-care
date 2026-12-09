@@ -98,9 +98,18 @@ content:
             type: string
             required: true
           - name: image
-            label: 活動照片（可直接點擊上傳）
+            label: 活動照片 1（封面主圖・必填，可直接點擊上傳）
             type: image
             required: true
+          - name: image2
+            label: 活動照片 2（選填，不一定要上傳）
+            type: image
+          - name: image3
+            label: 活動照片 3（選填，不一定要上傳）
+            type: image
+          - name: image4
+            label: 活動照片 4（選填，不一定要上傳）
+            type: image
           - name: imgPos
             label: 照片構圖對齊（人像建議選「偏上」避免切到臉）
             type: select
@@ -114,6 +123,9 @@ content:
             label: 活動內容說明
             type: text
             required: true
+          - name: fbUrl
+            label: Facebook 貼文連結（選填，可連結至佑安粉專該篇貼文）
+            type: string
 
   # -------------------------------------------------------------------
   # 3. 環境介紹實景照片
