@@ -3839,6 +3839,41 @@
       return Math.max(1, Math.ceil(ACTIVITIES_DATA.length / perPage));
     }
 
+    function getActivityCategory(act) {
+      const custom = (act && act.customCategory ? String(act.customCategory) : '').trim();
+      if (custom) return custom;
+      const cat = (act && act.category ? String(act.category) : '').trim();
+      return cat && cat !== '其他／自訂' ? cat : '活動花絮';
+    }
+
+    function renderActivityFilterTabs(activeCat = 'all') {
+      const wrap = document.getElementById('activityFilterTabs');
+      if (!wrap) return;
+      const categories = [];
+      ACTIVITIES_DATA.forEach(act => {
+        const cat = getActivityCategory(act);
+        if (cat && !categories.includes(cat)) categories.push(cat);
+      });
+      const current = activeCat === 'all' || categories.includes(activeCat) ? activeCat : 'all';
+      wrap.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'pill-tab' + (current === 'all' ? ' active' : '');
+      allBtn.dataset.actCat = 'all';
+      allBtn.textContent = '全部花絮';
+      wrap.appendChild(allBtn);
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-tab' + (current === cat ? ' active' : '');
+        btn.dataset.actCat = cat;
+        btn.textContent = cat;
+        wrap.appendChild(btn);
+      });
+    }
+
     function getActivityImages(act) {
       return [act.image, act.image2, act.image3, act.image4]
         .map(normalizeImgPath)
@@ -3847,14 +3882,15 @@
 
     function buildThumbHTML(act) {
       const imgs = getActivityImages(act);
+      const catLabel = getActivityCategory(act);
       if (imgs.length > 0) {
         const posStyle = act.imgPos ? ` style="object-position: ${act.imgPos};"` : '';
         const countBadge = imgs.length > 1
           ? `<span class="photo-count-badge">📷 ${imgs.length} 張照片</span>`
           : '';
-        return `<span class="photo-badge real">${act.category}</span>${countBadge}<img src="${imgs[0]}"${posStyle} alt="${act.title}">`;
+        return `<span class="photo-badge real">${catLabel}</span>${countBadge}<img src="${imgs[0]}"${posStyle} alt="${act.title}">`;
       }
-      return `<div class="placeholder-art"><div class="emoji-ico">${act.emoji || '📷'}</div><strong style="font-size:0.86rem;">${act.category}</strong><span>實拍替換區</span></div>`;
+      return `<div class="placeholder-art"><div class="emoji-ico">${act.emoji || '📷'}</div><strong style="font-size:0.86rem;">${catLabel}</strong><span>實拍替換區</span></div>`;
     }
 
     function openActivityLightbox(act) {
@@ -3922,7 +3958,7 @@
         card.innerHTML = `
           <div class="activity-thumb">${buildThumbHTML(act)}</div>
           <div class="activity-caption">
-            <small>${act.date}・${act.category}</small>
+            <small>${act.date}・${getActivityCategory(act)}</small>
             <strong>${act.title}</strong>
           </div>
         `;
@@ -3958,14 +3994,14 @@
     function renderFullActivities(cat = 'all') {
       const grid = document.getElementById('fullActivityGrid');
       grid.innerHTML = '';
-      const filtered = cat === 'all' ? ACTIVITIES_DATA : ACTIVITIES_DATA.filter(a => a.category === cat);
+      const filtered = cat === 'all' ? ACTIVITIES_DATA : ACTIVITIES_DATA.filter(a => getActivityCategory(a) === cat);
       filtered.forEach(act => {
         const card = document.createElement('div');
         card.className = 'gallery-card';
         card.innerHTML = `
           <div class="gallery-media">${buildThumbHTML(act)}</div>
           <div class="gallery-body">
-            <small style="color: var(--accent); font-weight: 600;">${act.category} ｜ ${act.date}</small>
+            <small style="color: var(--accent); font-weight: 600;">${getActivityCategory(act)} ｜ ${act.date}</small>
             <h4 style="margin-top: 4px;">${act.title}</h4>
             <p>${act.desc}</p>
           </div>
@@ -4045,7 +4081,9 @@
             ACTIVITIES_DATA = data.items;
             renderHomeCarousel();
             const activeActCat = document.querySelector('#activityFilterTabs .pill-tab.active')?.dataset.actCat || 'all';
-            renderFullActivities(activeActCat);
+            renderActivityFilterTabs(activeActCat);
+            const currentCat = document.querySelector('#activityFilterTabs .pill-tab.active')?.dataset.actCat || 'all';
+            renderFullActivities(currentCat);
           }
         }
         if (envRes && envRes.ok) {
@@ -4210,6 +4248,7 @@
     /* 初始化渲染並同步讀取後台 JSON 資料 */
     renderNews('all');
     renderHomeCarousel();
+    renderActivityFilterTabs('all');
     renderFullActivities('all');
     updateCheckCounts();
     loadCMSData();
