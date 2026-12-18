@@ -84,15 +84,21 @@ content:
             type: string
             required: true
           - name: category
-            label: 活動分類
+            label: 活動分類（常用預設）
             type: select
             required: true
+            default: 慶生佳節
             options:
               values:
                 - 慶生佳節
                 - 戶外復能
                 - 照護日常
                 - 庭院生活
+                - 社區聯誼
+                - 其他／自訂
+          - name: customCategory
+            label: 自訂活動分類（選填：若填寫此欄，前台將優先以此名稱建立分類與篩選按鈕）
+            type: string
           - name: title
             label: 活動標題
             type: string
@@ -203,4 +209,3 @@ content:
         label: 每月固定基本費用顯示（例：NT$ 31,150）
         type: string
         default: NT$ 31,150
-
